@@ -14,7 +14,7 @@
 
   var DURATION = 9;    // seconds before the intro closes by itself
   var MUSIC_URL = "https://wayne27304.vercel.app/way.mp3";
-  var KEEP_MUSIC = false; // true = keep playing after the intro closes, false = fade out with it
+  var KEEP_MUSIC = true;  // true = keep playing after the intro closes, false = fade out with it
 
   /* ------------------------------------------------------------ overlay -- */
   var css = document.createElement("style");
@@ -61,6 +61,8 @@
   var audio = new Audio(MUSIC_URL);
   audio.preload = "auto";
   audio.volume = 0.8;
+  audio.loop = KEEP_MUSIC;       // keep going until the visitor leaves the page
+  window.xmasAudio = audio;      // keeps the player alive after the overlay is removed
   var needGesture = false, audioFailed = false;
   audio.addEventListener("error", function () {
     audioFailed = true; needGesture = false; hint.classList.remove("show");
