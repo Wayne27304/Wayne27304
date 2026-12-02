@@ -12,7 +12,9 @@
   } catch (e) {}
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches && !FORCE) return;
 
-  var DURATION = 10.5; // seconds before the intro closes by itself
+  var DURATION = 9;    // seconds before the intro closes by itself
+  var MUSIC_URL = "https://wayne27304.vercel.app/way.mp3";
+  var KEEP_MUSIC = false; // true = keep playing after the intro closes, false = fade out with it
 
   /* ------------------------------------------------------------ overlay -- */
   var css = document.createElement("style");
@@ -30,7 +32,13 @@
     "#xmas-skip{position:absolute;top:18px;right:20px;padding:8px 18px;border-radius:30px;" +
     "border:1px solid #ffffff55;background:#00000066;color:#fff;font:500 14px 'Google Sans'," +
     "'Noto Sans TC',sans-serif;cursor:pointer;}" +
-    "#xmas-skip:hover{background:#ffffff22;}";
+    "#xmas-skip:hover{background:#ffffff22;}" +
+    "#xmas-hint{position:absolute;left:0;right:0;bottom:9vh;text-align:center;color:#fff;" +
+    "font:500 clamp(20px,3.5vw,34px) 'Google Sans','Noto Sans TC',sans-serif;letter-spacing:3px;" +
+    "opacity:0;transition:opacity .4s;pointer-events:none;text-shadow:0 0 18px #000;}" +
+    "#xmas-hint.show{animation:xmas-pulse 1.6s ease-in-out infinite;}" +
+    "@keyframes xmas-pulse{0%,100%{opacity:.35}50%{opacity:1}}" +
+    "#xmas-hint.show{opacity:1;}";
   document.head.appendChild(css);
 
   var overlay = document.createElement("div");
@@ -38,6 +46,7 @@
   overlay.innerHTML =
     '<canvas width="805" height="805"></canvas>' +
     '<div id="xmas-title">Merry Christmas 🎄</div>' +
+    '<div id="xmas-hint">Click to enter</div>' +
     '<button id="xmas-skip" type="button">略過 Skip</button>';
   document.body.appendChild(overlay);
   var prevOverflow = document.documentElement.style.overflow;
@@ -46,6 +55,35 @@
   var canvas = overlay.querySelector("canvas");
   var ctx = canvas.getContext("2d");
   var title = overlay.querySelector("#xmas-title");
+  var hint = overlay.querySelector("#xmas-hint");
+
+  /* -------------------------------------------------------------- music -- */
+  var audio = new Audio(MUSIC_URL);
+  audio.preload = "auto";
+  audio.volume = 0.8;
+  var needGesture = false, audioFailed = false;
+  audio.addEventListener("error", function () {
+    audioFailed = true; needGesture = false; hint.classList.remove("show");
+  });
+  function startMusic() {
+    var p;
+    try { p = audio.play(); } catch (e) { return; }
+    if (p && p.then) {
+      p.then(function () { needGesture = false; hint.classList.remove("show"); })
+       .catch(function () {
+         if (needGesture) {                      // failed even after a click: just run silently
+           audioFailed = true; needGesture = false; hint.classList.remove("show");
+         } else { needGesture = true; hint.classList.add("show"); } // autoplay blocked: wait for a click
+       });
+    }
+  }
+  startMusic();
+  function fadeOutMusic() {
+    var iv = setInterval(function () {
+      if (audio.volume > 0.08) audio.volume = Math.max(0, audio.volume - 0.08);
+      else { clearInterval(iv); audio.pause(); }
+    }, 90);
+  }
 
   /* ------------------------------------------------------------- random -- */
   function mulberry32(a) {
@@ -294,6 +332,7 @@
     state.done = true;
     try { sessionStorage.setItem("introSeen", "1"); } catch (e) {}
     overlay.classList.add("hide");
+    if (!KEEP_MUSIC) fadeOutMusic();
     document.documentElement.style.overflow = prevOverflow;
     document.removeEventListener("keydown", onKey);
     setTimeout(function () {
@@ -305,13 +344,18 @@
   function onKey(e) {
     if (e.key === "Escape" || e.key === " " || e.key === "Enter") { e.preventDefault(); close(); }
   }
-  overlay.addEventListener("click", close);
+  overlay.addEventListener("click", function (e) {
+    // If the browser blocked autoplay, the first click starts the music instead of skipping.
+    if (needGesture && !audioFailed && e.target.id !== "xmas-skip") { startMusic(); return; }
+    close();
+  });
   document.addEventListener("keydown", onKey);
 
   function frame(now) {
     if (state.done && overlay.classList.contains("hide") === false) return;
     var dt = Math.min(0.1, (now - state.last) / 1000);
     state.last = now;
+    if (needGesture) dt = 0;   // hold the animation until the visitor clicks "Click to enter"
     state.t += dt;
     state.angle += dt * 0.5;
 
@@ -322,7 +366,7 @@
     }
 
     render(state.t, state.angle);
-    if (state.t > 7) title.classList.add("show");
+    if (state.t > 6) title.classList.add("show");
     if (state.t > DURATION) close();
     state.raf = requestAnimationFrame(frame);
   }
