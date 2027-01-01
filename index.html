@@ -558,6 +558,14 @@ textarea {
             <img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/network.png" alt="">
             <div class="icon-name">Discord 找我</div>
         </div>
+        <div class="icon" data-app="mine">
+            <img src="https://cdn.jsdelivr.net/gh/ShizukuIchi/winXP@master/src/assets/minesweeper/mine-icon.png" alt="">
+            <div class="icon-name">踩地雷</div>
+        </div>
+        <div class="icon" data-app="paint">
+            <img src="https://cdn.jsdelivr.net/gh/ShizukuIchi/winXP@master/src/assets/windowsIcons/680(32x32).png" alt="">
+            <div class="icon-name">小畫家</div>
+        </div>
         <div class="icon recycle-bin" data-app="bin">
             <img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/recycle.png" alt="">
             <div class="icon-name">資源回收筒</div>
@@ -628,6 +636,54 @@ textarea {
             <p style="color:#666;margin-top:12px">幾乎不會用 ovo，但還是一直在架。</p>
         </div>
     </div>
+
+    <div class="window appwin" id="win-mine" data-title="踩地雷" data-icon="https://cdn.jsdelivr.net/gh/ShizukuIchi/winXP@master/src/assets/minesweeper/mine-icon.png" style="max-width:340px;max-height:460px">
+        <div class="title-bar">
+            <div><img src="https://cdn.jsdelivr.net/gh/ShizukuIchi/winXP@master/src/assets/minesweeper/mine-icon.png" alt=""> 踩地雷</div>
+            <div class="controls"><button class="cls" title="關閉"></button><button class="max" title="最大化"></button><button class="min" title="最小化"></button></div>
+        </div>
+        <div class="menu-bar"><span>遊戲(G)</span><span>說明(H)</span></div>
+        <div class="win-body" style="background:#c0c0c0;text-align:center">
+            <div style="display:flex;justify-content:space-between;align-items:center;background:#c0c0c0;border:2px inset #fff;padding:4px 8px;margin-bottom:8px">
+                <span id="mine-count" style="background:#000;color:#f00;font-family:'Courier New',monospace;font-size:22px;padding:0 6px">010</span>
+                <button id="mine-face" style="font-size:20px;width:38px;height:38px;cursor:pointer">🙂</button>
+                <span id="mine-time" style="background:#000;color:#f00;font-family:'Courier New',monospace;font-size:22px;padding:0 6px">000</span>
+            </div>
+            <div id="mine-board" style="display:inline-grid;grid-template-columns:repeat(9,28px);gap:0;border:3px inset #fff"></div>
+            <p style="color:#333;margin-top:8px;font-size:12px">左鍵挖開，右鍵插旗。點笑臉重開一局。</p>
+        </div>
+    </div>
+
+    <div class="window appwin" id="win-paint" data-title="小畫家" data-icon="https://cdn.jsdelivr.net/gh/ShizukuIchi/winXP@master/src/assets/windowsIcons/680(32x32).png">
+        <div class="title-bar">
+            <div><img src="https://cdn.jsdelivr.net/gh/ShizukuIchi/winXP@master/src/assets/windowsIcons/680(32x32).png" alt=""> 小畫家 - 未命名</div>
+            <div class="controls"><button class="cls" title="關閉"></button><button class="max" title="最大化"></button><button class="min" title="最小化"></button></div>
+        </div>
+        <div class="menu-bar"><span>檔案(F)</span><span>編輯(E)</span><span>檢視(V)</span><span>影像(I)</span><span>說明(H)</span></div>
+        <div class="win-body" style="background:#ece9d8">
+            <div id="paint-colors" style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px"></div>
+            <canvas id="paint-canvas" width="560" height="340" style="background:#fff;border:2px inset #fff;width:100%;touch-action:none;cursor:crosshair"></canvas>
+            <p style="margin-top:8px">
+                <button class="xpbtn" id="paint-clear">清除畫布</button>
+                <button class="xpbtn" id="paint-save">下載作品</button>
+            </p>
+        </div>
+    </div>
+
+    <div id="bsod" style="display:none;position:fixed;inset:0;background:#0000aa;color:#fff;z-index:9999;font-family:'Courier New',monospace;padding:8vh 10vw;font-size:15px;line-height:1.7;cursor:pointer">
+        <p style="background:#aaaaaa;color:#0000aa;display:inline-block;padding:0 10px;font-weight:700">Windows</p>
+        <p style="margin-top:24px">A problem has been detected and Windows has been shut down to prevent damage to your computer.</p>
+        <p>WAYNE_EASTER_EGG_FOUND</p>
+        <p>*** STOP: 0x00000057 (0xWAYNE, 0x27304, 0xXP, 0x2027)</p>
+        <p>恭喜你找到彩蛋。這不是真的當機，點一下畫面回到桌面。</p>
+        <p>Technical information: 你點了時鐘五次。</p>
+    </div>
+
+    <div id="balloon" style="display:none;position:fixed;right:14px;bottom:44px;z-index:45;background:#ffffe1;border:1px solid #000;border-radius:8px;padding:10px 14px;color:#000;font-family:Tahoma,'Microsoft JhengHei',sans-serif;font-size:13px;box-shadow:2px 2px 8px rgba(0,0,0,.35);max-width:280px">
+        <b>Wayne 歡迎你 👋</b><br>桌面有踩地雷和小畫家可以玩，時鐘點五下有驚喜。
+        <span id="balloon-close" style="position:absolute;top:4px;right:8px;cursor:pointer;color:#666">✕</span>
+    </div>
+
     <div class="window appwin" id="win-bin" data-title="資源回收筒" data-icon="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/recycle.png">
         <div class="title-bar">
             <div><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/recycle.png" alt=""> 資源回收筒</div>
@@ -650,6 +706,8 @@ textarea {
                 <button class="sm-item" data-app="about"><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/documents.png" alt="">自我介紹</button>
                 <button class="sm-item" data-app="friends"><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/folder.png" alt="">友站連結</button>
                 <button class="sm-item" data-app="skills"><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/file.png" alt="">我的技能</button>
+                <button class="sm-item" data-app="mine"><img src="https://cdn.jsdelivr.net/gh/ShizukuIchi/winXP@master/src/assets/minesweeper/mine-icon.png" alt="">踩地雷</button>
+                <button class="sm-item" data-app="paint"><img src="https://cdn.jsdelivr.net/gh/ShizukuIchi/winXP@master/src/assets/windowsIcons/680(32x32).png" alt="">小畫家</button>
             </div>
             <div class="sm-right">
                 <button class="sm-item" data-link="https://wayhost.cc.cd"><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/computer.png" alt="">WayHost 免費託管</button>
@@ -809,6 +867,182 @@ document.getElementById('btn-shutdown').addEventListener('click',function(){
         boot();
     },1600);
 });
+
+/* ===== 彩蛋：氣球提示 + 藍屏 ===== */
+var balloonShown=false;
+var origToDesktop=toDesktop;
+toDesktop=function(){
+    origToDesktop();
+    if(!balloonShown){
+        balloonShown=true;
+        setTimeout(function(){
+            var b=document.getElementById('balloon');
+            b.style.display='block';
+            setTimeout(function(){b.style.display='none';},9000);
+        },1200);
+    }
+};
+document.getElementById('balloon-close').addEventListener('click',function(){
+    document.getElementById('balloon').style.display='none';
+});
+var clockClicks=0,clockTimer=null;
+document.querySelector('.time').addEventListener('click',function(){
+    clockClicks++;
+    clearTimeout(clockTimer);
+    clockTimer=setTimeout(function(){clockClicks=0;},2500);
+    if(clockClicks>=5){
+        clockClicks=0;
+        document.getElementById('bsod').style.display='block';
+    }
+});
+document.getElementById('bsod').addEventListener('click',function(){
+    this.style.display='none';
+});
+
+/* ===== 踩地雷 ===== */
+(function(){
+    var N=9,MINES=10,cells=[],started=false,over=false,flags=0,seconds=0,timer=null;
+    var board=document.getElementById('mine-board'),face=document.getElementById('mine-face');
+    var countEl=document.getElementById('mine-count'),timeEl=document.getElementById('mine-time');
+    function pad(n){return String(Math.max(0,n)).padStart(3,'0');}
+    function neighbors(i){
+        var r=Math.floor(i/N),c=i%N,out=[];
+        for(var dr=-1;dr<=1;dr++)for(var dc=-1;dc<=1;dc++){
+            if(!dr&&!dc)continue;
+            var nr=r+dr,nc=c+dc;
+            if(nr>=0&&nr<N&&nc>=0&&nc<N)out.push(nr*N+nc);
+        }
+        return out;
+    }
+    function reset(){
+        cells=[];started=false;over=false;flags=0;seconds=0;
+        clearInterval(timer);timer=null;
+        face.textContent='🙂';countEl.textContent=pad(MINES);timeEl.textContent='000';
+        board.innerHTML='';
+        for(var i=0;i<N*N;i++){
+            var b=document.createElement('button');
+            b.style.cssText='width:28px;height:28px;font-size:15px;font-weight:700;background:#c0c0c0;border:2px outset #fff;cursor:pointer;padding:0;line-height:1';
+            b.dataset.i=i;
+            cells.push({mine:false,open:false,flag:false,num:0,el:b});
+            board.appendChild(b);
+        }
+    }
+    function plant(safe){
+        var pool=cells.map(function(_,i){return i;}).filter(function(i){return i!==safe&&neighbors(safe).indexOf(i)<0;});
+        for(var k=0;k<MINES;k++){
+            var idx=pool.splice(Math.floor(Math.random()*pool.length),1)[0];
+            cells[idx].mine=true;
+        }
+        cells.forEach(function(cell,i){
+            cell.num=neighbors(i).filter(function(j){return cells[j].mine;}).length;
+        });
+    }
+    var colors=['','#0000ff','#007b00','#ff0000','#00007b','#7b0000','#007b7b','#000','#7b7b7b'];
+    function reveal(i){
+        var cell=cells[i];
+        if(cell.open||cell.flag)return;
+        cell.open=true;
+        cell.el.style.border='1px solid #808080';
+        cell.el.style.background='#c0c0c0';
+        if(cell.mine){
+            cell.el.textContent='💣';cell.el.style.background='#ff0000';
+            end(false);return;
+        }
+        if(cell.num>0){
+            cell.el.textContent=cell.num;
+            cell.el.style.color=colors[cell.num];
+        }else{
+            neighbors(i).forEach(reveal);
+        }
+        checkWin();
+    }
+    function end(win){
+        over=true;clearInterval(timer);
+        face.textContent=win?'😎':'😵';
+        cells.forEach(function(cell){
+            if(cell.mine&&!cell.flag){cell.el.textContent='💣';cell.el.style.border='1px solid #808080';}
+            if(!cell.mine&&cell.flag)cell.el.textContent='❌';
+        });
+        if(win)countEl.textContent='000';
+    }
+    function checkWin(){
+        var opened=cells.filter(function(c){return c.open;}).length;
+        if(opened===N*N-MINES)end(true);
+    }
+    board.addEventListener('click',function(e){
+        var b=e.target.closest('button');if(!b||over)return;
+        var i=+b.dataset.i;
+        if(cells[i].flag)return;
+        if(!started){
+            started=true;plant(i);
+            timer=setInterval(function(){seconds=Math.min(999,seconds+1);timeEl.textContent=pad(seconds);},1000);
+        }
+        reveal(i);
+    });
+    board.addEventListener('contextmenu',function(e){
+        e.preventDefault();
+        var b=e.target.closest('button');if(!b||over)return;
+        var cell=cells[+b.dataset.i];
+        if(cell.open)return;
+        cell.flag=!cell.flag;
+        b.textContent=cell.flag?'🚩':'';
+        flags+=cell.flag?1:-1;
+        countEl.textContent=pad(MINES-flags);
+    });
+    face.addEventListener('click',reset);
+    reset();
+})();
+
+/* ===== 小畫家 ===== */
+(function(){
+    var canvas=document.getElementById('paint-canvas'),ctx=canvas.getContext('2d');
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.lineWidth=3;ctx.lineCap='round';ctx.strokeStyle='#000';
+    var palette=['#000000','#7f7f7f','#880015','#ed1c24','#ff7f27','#fff200','#22b14c','#00a2e8','#3f48cc','#a349a4','#ffffff','#c3c3c3','#b97a57','#ffaec9','#ffc90e','#efe4b0','#b5e61d','#99d9ea','#7092be','#c8bfe7'];
+    var box=document.getElementById('paint-colors'),current=null;
+    palette.forEach(function(color){
+        var b=document.createElement('button');
+        b.style.cssText='width:24px;height:24px;background:'+color+';border:2px outset #fff;cursor:pointer;padding:0';
+        b.title=color;
+        b.addEventListener('click',function(){
+            ctx.strokeStyle=color;
+            if(current)current.style.outline='';
+            current=b;b.style.outline='2px solid #000';
+        });
+        box.appendChild(b);
+    });
+    var size=document.createElement('select');
+    [1,3,6,12].forEach(function(n){
+        var o=document.createElement('option');o.value=n;o.textContent='筆刷 '+n+'px';
+        if(n===3)o.selected=true;
+        size.appendChild(o);
+    });
+    size.addEventListener('change',function(){ctx.lineWidth=+size.value;});
+    box.appendChild(size);
+    var drawing=false,last=null;
+    function pos(e){
+        var r=canvas.getBoundingClientRect();
+        return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};
+    }
+    canvas.addEventListener('pointerdown',function(e){
+        drawing=true;last=pos(e);canvas.setPointerCapture(e.pointerId);
+        ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(last.x+0.1,last.y+0.1);ctx.stroke();
+    });
+    canvas.addEventListener('pointermove',function(e){
+        if(!drawing)return;
+        var p=pos(e);
+        ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();
+        last=p;
+    });
+    canvas.addEventListener('pointerup',function(){drawing=false;});
+    document.getElementById('paint-clear').addEventListener('click',function(){
+        ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+    });
+    document.getElementById('paint-save').addEventListener('click',function(){
+        var a=document.createElement('a');
+        a.download='wayne-paint.png';a.href=canvas.toDataURL('image/png');a.click();
+    });
+})();
 </script>
 </body>
 </html>
