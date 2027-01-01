@@ -772,6 +772,7 @@ function focusWin(id){
     Object.keys(openTabs).forEach(function(k){openTabs[k].classList.toggle('active',k===id);});
 }
 function openApp(id){
+    if(id==='bin'&&typeof playSound==='function')playSound('recycle');
     var w=document.getElementById('win-'+id);
     w.style.display='block';w.classList.remove('minimized');
     if(!openTabs[id]){
@@ -848,7 +849,7 @@ document.querySelectorAll('.icon').forEach(function(icon){
 
 /* 開始功能表 */
 var sm=document.getElementById('start-menu');
-document.getElementById('start-button').addEventListener('click',function(e){e.stopPropagation();sm.classList.toggle('show');});
+document.getElementById('start-button').addEventListener('click',function(e){e.stopPropagation();sm.classList.toggle('show');if(sm.classList.contains('show'))playSound('start');});
 sm.addEventListener('click',function(e){e.stopPropagation();});
 sm.querySelectorAll('[data-app]').forEach(function(el){
     el.addEventListener('click',function(){sm.classList.remove('show');openApp(el.getAttribute('data-app'));});
@@ -858,7 +859,7 @@ sm.querySelectorAll('[data-link]').forEach(function(el){
 });
 document.getElementById('btn-restart').addEventListener('click',function(){sm.classList.remove('show');boot();});
 document.getElementById('btn-shutdown').addEventListener('click',function(){
-    sm.classList.remove('show');
+    sm.classList.remove('show');playSound('shutdown');
     desk.style.display='none';welcome.style.display='block';
     document.querySelector('.wel-text').textContent='Windows 正在關機…';
     setTimeout(function(){
@@ -868,16 +869,43 @@ document.getElementById('btn-shutdown').addEventListener('click',function(){
     },1600);
 });
 
+
+/* ===== XP 音效 ===== */
+var SOUND_BASE='https://cdn.jsdelivr.net/gh/bartekl1/windows-ui-assets@main/Sounds/Windows%20XP/';
+var SOUNDS={
+    startup:'Windows%20XP%20Startup.wav',
+    shutdown:'Windows%20XP%20Shutdown.wav',
+    balloon:'Windows%20XP%20Balloon.wav',
+    error:'Windows%20XP%20Error.wav',
+    ding:'Windows%20XP%20Ding.wav',
+    start:'Windows%20XP%20Start.wav',
+    recycle:'Windows%20XP%20Recycle.wav',
+    tada:'tada.wav'
+};
+var audioCache={},pendingStartup=false;
+function playSound(name){
+    try{
+        if(!audioCache[name]){audioCache[name]=new Audio(SOUND_BASE+SOUNDS[name]);audioCache[name].preload='auto';}
+        var a=audioCache[name];
+        a.currentTime=0;
+        var p=a.play();
+        if(p&&p.catch)p.catch(function(){if(name==='startup')pendingStartup=true;});
+    }catch(e){}
+}
+document.addEventListener('pointerdown',function(){
+    if(pendingStartup){pendingStartup=false;playSound('startup');}
+},{capture:true});
 /* ===== 彩蛋：氣球提示 + 藍屏 ===== */
 var balloonShown=false;
 var origToDesktop=toDesktop;
 toDesktop=function(){
     origToDesktop();
+    playSound('startup');
     if(!balloonShown){
         balloonShown=true;
         setTimeout(function(){
             var b=document.getElementById('balloon');
-            b.style.display='block';
+            b.style.display='block';playSound('balloon');
             setTimeout(function(){b.style.display='none';},9000);
         },1200);
     }
@@ -892,7 +920,7 @@ document.querySelector('.time').addEventListener('click',function(){
     clockTimer=setTimeout(function(){clockClicks=0;},2500);
     if(clockClicks>=5){
         clockClicks=0;
-        document.getElementById('bsod').style.display='block';
+        document.getElementById('bsod').style.display='block';playSound('error');
     }
 });
 document.getElementById('bsod').addEventListener('click',function(){
@@ -963,7 +991,7 @@ document.getElementById('bsod').addEventListener('click',function(){
             if(cell.mine&&!cell.flag){cell.el.textContent='💣';cell.el.style.border='1px solid #808080';}
             if(!cell.mine&&cell.flag)cell.el.textContent='❌';
         });
-        if(win)countEl.textContent='000';
+        if(win){countEl.textContent='000';playSound('tada');}else{playSound('error');}
     }
     function checkWin(){
         var opened=cells.filter(function(c){return c.open;}).length;
