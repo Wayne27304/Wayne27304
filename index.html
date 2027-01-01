@@ -494,7 +494,7 @@ textarea {
 </style>
 </head>
 <body>
-<div id="loading" title="點一下跳過">
+<div id="loading" title="點擊開機" style="cursor:pointer">
     <div class="centred">
         <div class="logo">
             <img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/logo.svg" alt="">
@@ -502,7 +502,9 @@ textarea {
             <div class="win">Windows</div>
             <div class="xp">xp</div>
         </div>
-        <div class="loader"><span></span><span></span><span></span></div>
+        <div class="loader" id="boot-loader" style="visibility:hidden"><span></span><span></span><span></span></div>
+        <div id="boot-prompt" style="margin-top:26px;color:#fff;font-family:Tahoma,'Microsoft JhengHei',sans-serif;font-size:17px;text-align:center;animation:bootpulse 1.6s ease-in-out infinite">⏻ 點擊任意處開機</div>
+        <style>@keyframes bootpulse{0%,100%{opacity:.45}50%{opacity:1}}</style>
     </div>
     <div class="copy">Copyright &copy; Microsoft Corporation</div>
     <div class="title">Microsoft</div>
@@ -749,13 +751,30 @@ function toDesktop(){
     welcome.style.display='none';desk.style.display='block';
     openApp('about');
 }
-function boot(){
-    stage=0;timers.forEach(clearTimeout);timers=[];
-    desk.style.display='none';welcome.style.display='none';loading.style.display='block';
+function startBoot(){
+    stage=0;
+    document.getElementById('boot-prompt').style.display='none';
+    document.getElementById('boot-loader').style.visibility='visible';
     timers.push(setTimeout(toWelcome,3200));
 }
-loading.addEventListener('click',function(){timers.forEach(clearTimeout);toWelcome();});
-boot();
+function boot(auto){
+    timers.forEach(clearTimeout);timers=[];
+    desk.style.display='none';welcome.style.display='none';loading.style.display='block';
+    if(auto){startBoot();}
+    else{
+        stage=-1;
+        document.getElementById('boot-prompt').style.display='block';
+        document.getElementById('boot-loader').style.visibility='hidden';
+    }
+}
+loading.addEventListener('click',function(){
+    if(stage===-1){startBoot();}
+    else{timers.forEach(clearTimeout);toWelcome();}
+});
+document.addEventListener('keydown',function(){
+    if(stage===-1)startBoot();
+});
+boot(false);
 
 function tick(){
     var t=document.querySelector('.time');
@@ -834,14 +853,18 @@ document.querySelectorAll('.icon').forEach(function(icon){
             icon.classList.add('selected');
         },1);
     });
-    var last=0;
+    var last=0,lastOpen=0;
     function act(){
+        var now=Date.now();
+        if(now-lastOpen<800)return;
+        lastOpen=now;
         if(icon.getAttribute('data-app'))openApp(icon.getAttribute('data-app'));
         else if(icon.getAttribute('data-link'))window.open(icon.getAttribute('data-link'),'_blank','noopener');
     }
     icon.addEventListener('dblclick',act);
     icon.addEventListener('click',function(){
         var now=Date.now();
+        if(icon.getAttribute('data-link')){act();return;}
         if(matchMedia('(pointer:coarse)').matches&&now-last<450)act();
         last=now;
     });
@@ -857,7 +880,7 @@ sm.querySelectorAll('[data-app]').forEach(function(el){
 sm.querySelectorAll('[data-link]').forEach(function(el){
     el.addEventListener('click',function(){sm.classList.remove('show');window.open(el.getAttribute('data-link'),'_blank','noopener');});
 });
-document.getElementById('btn-restart').addEventListener('click',function(){sm.classList.remove('show');boot();});
+document.getElementById('btn-restart').addEventListener('click',function(){sm.classList.remove('show');boot(true);});
 document.getElementById('btn-shutdown').addEventListener('click',function(){
     sm.classList.remove('show');playSound('shutdown');
     desk.style.display='none';welcome.style.display='block';
