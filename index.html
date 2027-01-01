@@ -1,873 +1,495 @@
-
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Wayne | Personal Website</title>
-
-    <meta name="description" content="Wayne 的個人網站，Developer、Server Administrator、Photographer。">
-    <meta name="theme-color" content="#ffffff">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --blue: #4285f4;
-            --red: #ea4335;
-            --yellow: #fbbc05;
-            --green: #34a853;
-            --text: #202124;
-            --muted: #5f6368;
-            --border: #dadce0;
-            --background: #ffffff;
-            --surface: #f8f9fa;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 90px;
-        }
-
-        body {
-            font-family: "Google Sans", "Noto Sans TC", sans-serif;
-            color: var(--text);
-            background: var(--background);
-            line-height: 1.8;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        img {
-            max-width: 100%;
-        }
-
-        .container {
-            width: min(1000px, 92%);
-            margin: auto;
-        }
-
-        /* Navigation */
-
-        header {
-            height: 72px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 30px;
-            border-bottom: 1px solid #f1f3f4;
-            background: rgba(255, 255, 255, 0.95);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            backdrop-filter: blur(12px);
-        }
-
-        .brand {
-            font-size: 22px;
-            font-weight: 600;
-            letter-spacing: -1px;
-        }
-
-        .brand span:nth-child(1) { color: var(--blue); }
-        .brand span:nth-child(2) { color: var(--red); }
-        .brand span:nth-child(3) { color: var(--yellow); }
-        .brand span:nth-child(4) { color: var(--blue); }
-        .brand span:nth-child(5) { color: var(--green); }
-        .brand span:nth-child(6) { color: var(--red); }
-
-        .nav {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-            font-size: 14px;
-            color: var(--muted);
-        }
-
-        .nav a:hover {
-            color: var(--blue);
-        }
-
-        .nav-button {
-            background: var(--blue);
-            color: white !important;
-            padding: 9px 20px;
-            border-radius: 30px;
-            transition: 0.2s;
-        }
-
-        .nav-button:hover {
-            background: #1a73e8;
-            box-shadow: 0 2px 6px #0002;
-        }
-
-        /* Hero */
-
-        .hero {
-            min-height: 470px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 70px 20px;
-            text-align: center;
-        }
-
-        .avatar {
-            width: 120px;
-            height: 120px;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 4px solid #ffffff;
-            box-shadow: 0 2px 12px rgba(60, 64, 67, 0.18);
-            margin-bottom: 24px;
-        }
-
-        .hero-logo {
-            font-size: clamp(60px, 10vw, 90px);
-            font-weight: 600;
-            letter-spacing: -5px;
-            line-height: 1.2;
-            margin-bottom: 20px;
-        }
-
-        .hero-logo span:nth-child(1) { color: var(--blue); }
-        .hero-logo span:nth-child(2) { color: var(--red); }
-        .hero-logo span:nth-child(3) { color: var(--yellow); }
-        .hero-logo span:nth-child(4) { color: var(--blue); }
-        .hero-logo span:nth-child(5) { color: var(--green); }
-
-        .hero-subtitle {
-            color: var(--muted);
-            font-size: 16px;
-            margin-bottom: 8px;
-        }
-
-        .hero-description {
-            color: #3c4043;
-            font-size: 15px;
-            margin-bottom: 30px;
-        }
-
-        /* Social links */
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .social-links a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 105px;
-            padding: 10px 20px;
-            border: 1px solid var(--border);
-            border-radius: 30px;
-            color: #3c4043;
-            background: white;
-            font-size: 14px;
-            font-weight: 500;
-            transition: 0.2s;
-        }
-
-        .social-links a:hover {
-            background: var(--surface);
-            border-color: #c5c8cc;
-            box-shadow: 0 1px 3px #20212420;
-        }
-
-        /* Sections */
-
-        section {
-            padding: 45px 0;
-        }
-
-        .section-heading {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 22px;
-        }
-
-        .section-heading h2 {
-            font-size: 21px;
-            font-weight: 500;
-        }
-
-        .section-heading p {
-            font-size: 13px;
-            color: var(--muted);
-        }
-
-        .section-heading .dot {
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            background: var(--blue);
-            border-radius: 50%;
-            margin-right: 10px;
-        }
-
-        /* Cards */
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-        }
-
-        .card {
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 24px;
-            background: white;
-            transition: 0.2s;
-        }
-
-        .card:hover {
-            box-shadow: 0 2px 10px #20212415;
-            border-color: #c5c8cc;
-        }
-
-        .card-icon {
-            width: 42px;
-            height: 42px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 12px;
-            background: #e8f0fe;
-            color: var(--blue);
-            font-size: 21px;
-            margin-bottom: 18px;
-        }
-
-        .card h3 {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 9px;
-        }
-
-        .card p {
-            font-size: 14px;
-            line-height: 1.8;
-            color: var(--muted);
-        }
-
-        .card-link {
-            display: inline-block;
-            margin-top: 18px;
-            font-size: 14px;
-            color: var(--blue);
-            font-weight: 500;
-        }
-
-        .card-link:hover {
-            text-decoration: underline;
-        }
-
-        /* About */
-
-        .about-card {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            align-items: center;
-        }
-
-        .about-card h3 {
-            font-size: 22px;
-            margin-bottom: 14px;
-        }
-
-        .about-card p {
-            color: var(--muted);
-            line-height: 2;
-            font-size: 15px;
-            margin-bottom: 12px;
-        }
-
-        .about-info {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        .info-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 14px;
-            color: var(--muted);
-            overflow-wrap: anywhere;
-        }
-
-        .info-item strong {
-            color: var(--text);
-            font-weight: 500;
-        }
-
-        .info-item a {
-            color: var(--blue);
-        }
-
-        .info-item a:hover {
-            text-decoration: underline;
-        }
-
-        /* Skills */
-
-        .skill-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 9px;
-            margin-top: 16px;
-        }
-
-        .skill {
-            padding: 7px 13px;
-            border-radius: 30px;
-            background: #f1f3f4;
-            color: #3c4043;
-            font-size: 13px;
-        }
-
-        /* Discord */
-
-        .discord-card {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-
-        .discord-card img {
-            width: 100%;
-            max-width: 420px;
-            margin-top: 20px;
-            border-radius: 12px;
-        }
-
-        .discord-card p {
-            margin-top: 5px;
-        }
-
-        /* Friends */
-
-        .friend-card {
-            display: flex;
-            flex-direction: column;
-            min-height: 190px;
-        }
-
-        .friend-top {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            margin-bottom: 16px;
-        }
-
-        .friend-avatar {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            object-fit: cover;
-            flex-shrink: 0;
-        }
-
-        .friend-name {
-            font-size: 15px;
-            font-weight: 600;
-        }
-
-        .friend-url {
-            color: var(--muted);
-            font-size: 12px;
-            margin-top: 3px;
-            overflow-wrap: anywhere;
-        }
-
-        .friend-card .card-link {
-            margin-top: auto;
-            padding-top: 18px;
-        }
-
-        /* Footer */
-
-        footer {
-            margin-top: 60px;
-            background: #f8f9fa;
-            border-top: 1px solid #dadce0;
-            padding: 25px 0;
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        .footer-content {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 20px;
-        }
-
-        .footer-links a:hover {
-            text-decoration: underline;
-        }
-
-        /* Responsive */
-
-        @media (max-width: 800px) {
-            .grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .about-card {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 550px) {
-            header {
-                padding: 0 18px;
-            }
-
-            .nav {
-                gap: 13px;
-                font-size: 12px;
-            }
-
-            .nav-button {
-                padding: 8px 14px;
-            }
-
-            .hero {
-                min-height: 400px;
-            }
-
-            .hero-logo {
-                letter-spacing: -3px;
-            }
-
-            .avatar {
-                width: 100px;
-                height: 100px;
-            }
-
-            .grid {
-                grid-template-columns: 1fr;
-            }
-
-            .section-heading {
-                align-items: flex-start;
-                flex-direction: column;
-                gap: 5px;
-            }
-
-            .footer-content {
-                flex-direction: column;
-                text-align: center;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wayne XP｜Wayne 的個人網站</title>
+<meta name="description" content="Wayne 的個人網站，Windows XP 風格：開機動畫、桌面與自動開啟的自我介紹視窗。Developer · Server Administrator · Photographer，經營 WayHost 免費託管。">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="https://unpkg.com/xp.css">
+<!-- 桌面素材：XP.css (botoxparty, MIT) + ShizukuIchi/winXP 圖示/桌布 (MIT) -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:Tahoma,"Microsoft JhengHei","PingFang TC",sans-serif;font-size:13px;color:#000;background:#000;user-select:none}
+button{font-family:inherit;cursor:pointer}
+a{color:#0054e3}
+/* ============ 開機畫面 ============ */
+#boot{position:fixed;inset:0;background:#000;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .45s}
+#boot.gone{opacity:0;pointer-events:none}
+.boot-logo{text-align:center}
+.boot-flag{width:150px;height:118px;margin:0 auto 6px;filter:drop-shadow(0 0 14px rgba(90,140,255,.35))}
+.boot-ms{font-size:15px;letter-spacing:.5px;text-align:left;margin-left:14px}
+.boot-name{font-size:52px;font-weight:700;letter-spacing:-1px;line-height:1.05}
+.boot-name .xp{color:#f26522;font-size:34px;vertical-align:super;font-weight:700;margin-left:4px}
+.boot-edition{font-size:19px;letter-spacing:3px;margin-top:2px}
+.boot-bar{width:190px;height:17px;border:2px solid #b9b9b9;border-radius:4px;margin-top:56px;overflow:hidden;position:relative;background:#000}
+.boot-blocks{position:absolute;top:2px;left:-60px;display:flex;gap:3px;animation:bootslide 1.7s linear infinite}
+.boot-blocks i{width:11px;height:9px;background:linear-gradient(180deg,#7aa5f8,#2b4fd8);border-radius:1px;display:block}
+@keyframes bootslide{to{left:200px}}
+.boot-foot{position:absolute;bottom:26px;left:0;right:0;display:flex;justify-content:space-between;padding:0 34px;font-size:13px;color:#d6d6d6}
+.boot-skip{position:absolute;bottom:58px;font-size:12px;color:#8a8a8a}
+/* ============ 歡迎畫面 ============ */
+#welcome{position:fixed;inset:0;z-index:990;display:none;flex-direction:column;background:radial-gradient(ellipse at 78% 32%,#8fb7e8 0%,#5a7edc 34%,#3c5fc4 62%,#2e4aa8 100%);transition:opacity .45s}
+#welcome.show{display:flex}
+#welcome.gone{opacity:0;pointer-events:none}
+.wel-band{height:12%;background:linear-gradient(180deg,#0d2a8a,#123a9e);flex:none}
+.wel-band.top{border-bottom:2px solid #f0a13c}
+.wel-band.bottom{border-top:2px solid #f0a13c}
+.wel-mid{flex:1;display:flex;align-items:center;justify-content:center;gap:44px;padding:0 6vw}
+.wel-left{text-align:right;color:#fff}
+.wel-left .wel-logo{font-size:30px;font-weight:700;text-shadow:2px 2px 4px rgba(0,0,60,.55)}
+.wel-left .wel-logo .xp{color:#ffb25e;font-size:20px;vertical-align:super}
+.wel-left p{margin-top:8px;font-size:14px;text-shadow:1px 1px 3px rgba(0,0,60,.6)}
+.wel-div{width:1px;align-self:stretch;margin:9% 0;background:linear-gradient(180deg,transparent,rgba(255,255,255,.65),transparent)}
+.wel-user{display:flex;align-items:center;gap:14px;padding:10px 18px 10px 10px;border-radius:8px;color:#fff}
+.wel-avatar{width:58px;height:58px;border-radius:6px;border:2px solid #ffd98a;background:linear-gradient(145deg,#f7b733,#fc4a1a);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;color:#fff;text-shadow:1px 1px 2px rgba(0,0,0,.4);box-shadow:2px 2px 6px rgba(0,0,60,.45)}
+.wel-user b{font-size:21px;display:block;text-shadow:1px 1px 3px rgba(0,0,60,.6)}
+.wel-user span{font-size:13px;opacity:.92}
+.wel-title{position:absolute;left:0;right:0;top:44%;text-align:center;color:#fff;font-size:42px;font-style:italic;font-weight:700;text-shadow:2px 2px 6px rgba(0,0,60,.55);pointer-events:none}
+/* ============ 桌面 ============ */
+#desktop{position:fixed;inset:0;bottom:34px;display:none;overflow:hidden;background:url(https://i.imgur.com/Zk6TR5k.jpg) no-repeat center center fixed;background-size:cover}
+#desktop.show{display:block}
+#bliss{position:absolute;inset:0;width:100%;height:100%}
+#icons{position:absolute;top:12px;left:12px;display:grid;grid-template-columns:repeat(2,86px);gap:8px 6px;z-index:2}
+.icon{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 2px 5px;border:1px solid transparent;border-radius:3px;background:none;color:#fff;width:86px}
+.icon img{width:32px;height:32px;image-rendering:auto}
+.icon span{font-size:12px;line-height:1.25;text-align:center;text-shadow:1px 1px 2px #000,0 0 5px rgba(0,0,0,.75);padding:0 3px;border-radius:2px}
+.icon.sel{background:rgba(11,97,255,.28);border-color:rgba(255,255,255,.45)}
+.icon.sel span{background:#0b61ff;text-shadow:none}
+/* ============ 視窗 ============ */
+.win{position:absolute;background:#ece9d8;border:1px solid #0831d9;border-radius:9px 9px 4px 4px;box-shadow:3px 4px 16px rgba(0,0,0,.45);display:flex;flex-direction:column;min-width:280px;max-width:calc(100vw - 12px);max-height:calc(100% - 14px)}
+.win.inactive{border-color:#7a8fc7;box-shadow:2px 2px 10px rgba(0,0,0,.3)}
+.win.inactive .title-bar img{width:16px;height:16px;flex:none;margin-right:3px}
+.menubar{flex:none;display:flex;gap:14px;padding:4px 10px;font-size:12px;border-bottom:1px solid #d4d0c8;background:#ece9d8}
+.menubar span{cursor:default}
+.menubar span:hover{color:#0054e3}
+.winbody{overflow:auto;padding:14px 16px;line-height:1.65;user-select:text}
+.winbody h2{font-size:19px;margin-bottom:6px}
+.winbody h3{font-size:14px;margin:14px 0 5px;color:#0b3fa8}
+.winbody p{margin-bottom:8px}
+.winbody ul{margin:0 0 8px 20px}
+.winbody li{margin-bottom:3px}
+.xpbtn{display:inline-block;padding:5px 16px;margin:3px 5px 3px 0;background:linear-gradient(180deg,#fff,#ecebe5 45%,#ddd8c4);border:1px solid #003c74;border-radius:4px;color:#000;text-decoration:none;font-size:13px;box-shadow:inset 0 0 0 1px #fff}
+.xpbtn:hover{box-shadow:inset 0 0 0 2px #f9c86b}
+.xpbtn:active{background:#e3ddc8}
+.notepad{background:#fff;font-family:"Courier New",monospace;font-size:13.5px;white-space:pre-wrap;word-break:break-word}
+.spec{width:100%;border-collapse:collapse;background:#fff;border:1px solid #a0a0a0}
+.spec td{border-bottom:1px solid #e4e0d2;padding:6px 10px;vertical-align:top}
+.spec td:first-child{width:118px;font-weight:700;background:#f4f2e7;color:#0b3fa8}
+.svc{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #c8c4b4;border-radius:4px;padding:8px 11px;margin-bottom:7px}
+.svc .dot{width:11px;height:11px;border-radius:50%;background:#bbb;flex:none;box-shadow:inset -1px -1px 2px rgba(0,0,0,.35)}
+.svc .dot.up{background:#39c53d}.svc .dot.down{background:#e03a2b}
+.svc b{flex:1}
+.svc small{color:#555;text-align:right}
+.avatar-big{width:76px;height:76px;border-radius:8px;border:2px solid #f0a13c;background:linear-gradient(145deg,#f7b733,#fc4a1a);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:#fff;text-shadow:1px 1px 2px rgba(0,0,0,.4);flex:none}
+.about-head{display:flex;gap:15px;align-items:center;margin-bottom:10px}
+.about-head h2{margin:0;font-size:24px}
+.about-head p{margin:2px 0 0;color:#444}
+video.promo{width:100%;display:block;background:#000;border-radius:3px}
+/* ============ 工作列 ============ */
+#taskbar{position:fixed;left:0;right:0;bottom:0;height:34px;z-index:500;display:none;align-items:stretch;background:linear-gradient(180deg,#245edb 0%,#3f8cf3 9%,#245edb 18%,#245edb 92%,#1941a5 100%);box-shadow:0 -1px 4px rgba(0,0,0,.35)}
+#taskbar.show{display:flex}
+#startbtn{flex:none;display:flex;align-items:center;gap:7px;padding:0 22px 2px 13px;border:none;border-radius:0 12px 14px 0;color:#fff;font-size:17px;font-style:italic;font-weight:700;text-shadow:1px 1px 2px rgba(0,0,0,.6);background:linear-gradient(180deg,#5eac56 0%,#3c873c 12%,#3c873c 88%,#2c6b2c 100%);box-shadow:inset -2px 0 4px rgba(0,0,0,.25),inset 0 1px 1px rgba(255,255,255,.5)}
+#startbtn:hover{filter:brightness(1.12)}
+#startbtn svg{width:21px;height:17px}
+#tasks{flex:1;display:flex;align-items:center;gap:5px;padding:3px 8px;overflow:hidden}
+.task{height:26px;max-width:190px;flex:1;display:flex;align-items:center;gap:7px;padding:0 10px;border:none;border-radius:4px;color:#fff;font-size:12.5px;text-align:left;background:linear-gradient(180deg,#4d84e8,#3a6fd6);box-shadow:inset 0 1px 1px rgba(255,255,255,.4);white-space:nowrap;overflow:hidden}
+.task img{width:16px;height:16px;flex:none}
+.task span{overflow:hidden;text-overflow:ellipsis}
+.task.active{background:linear-gradient(180deg,#1e4fa8,#2c5fc0);box-shadow:inset 1px 2px 4px rgba(0,0,0,.45)}
+.task:hover{filter:brightness(1.14)}
+#tray{flex:none;display:flex;align-items:center;gap:9px;padding:0 15px;color:#fff;font-size:12.5px;background:linear-gradient(180deg,#1290e9 0%,#19b9f3 9%,#1290e9 18%,#1290e9 92%,#0d6fb8 100%);box-shadow:inset 2px 0 4px rgba(0,0,0,.22)}
+/* ============ 開始功能表 ============ */
+#startmenu{position:fixed;left:0;bottom:34px;width:min(400px,96vw);z-index:510;display:none;border-radius:10px 10px 0 0;overflow:hidden;box-shadow:3px -3px 16px rgba(0,0,0,.45);border:1px solid #0831d9;border-bottom:none}
+#startmenu.show{display:block}
+.sm-head{display:flex;align-items:center;gap:12px;padding:11px 14px;color:#fff;background:linear-gradient(180deg,#1b62d6,#0f4cb8);border-bottom:2px solid #f0a13c}
+.sm-head .wel-avatar{width:46px;height:46px;font-size:24px}
+.sm-head b{font-size:17px;text-shadow:1px 1px 2px rgba(0,0,0,.55)}
+.sm-body{display:flex;background:#fff}
+.sm-left{flex:1.15;padding:8px 5px}
+.sm-right{flex:1;padding:8px 5px;background:#d3e5fa;border-left:1px solid #b9d2f2}
+.sm-item{display:flex;align-items:center;gap:10px;width:100%;padding:7px 9px;border:none;background:none;text-align:left;font-size:13px;border-radius:3px;color:#000;text-decoration:none}
+.sm-item img{width:32px;height:32px;flex:none}
+.sm-right .sm-item img{width:24px;height:24px}
+.sm-item b{display:block;font-size:13px}
+.sm-item small{color:#666;font-size:11.5px}
+.sm-item:hover{background:#316ac5;color:#fff}
+.sm-item:hover small{color:#dbe7ff}
+.sm-foot{display:flex;justify-content:flex-end;gap:8px;padding:9px 12px;background:linear-gradient(180deg,#1b62d6,#0f4cb8)}
+.sm-foot button{display:flex;align-items:center;gap:6px;background:none;border:none;color:#fff;font-size:13px;padding:3px 6px;border-radius:3px}
+.sm-foot button:hover{background:rgba(255,255,255,.18)}
+.sm-foot .pwr{width:24px;height:24px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;border:1px solid rgba(255,255,255,.7)}
+/* ============ 關機畫面 ============ */
+#shutdown{position:fixed;inset:0;z-index:1010;display:none;flex-direction:column;background:radial-gradient(ellipse at 78% 32%,#8fb7e8 0%,#5a7edc 34%,#3c5fc4 62%,#2e4aa8 100%);color:#fff}
+#shutdown.show{display:flex}
+#shutdown .wel-mid{flex-direction:column;gap:16px;text-align:center}
+#shutdown h1{font-size:34px;font-style:italic;text-shadow:2px 2px 6px rgba(0,0,60,.55)}
+#shutdown p{font-size:15px;text-shadow:1px 1px 3px rgba(0,0,60,.6)}
+@media (max-width:640px){
+  #icons{grid-template-columns:repeat(2,80px)}
+  .icon{width:80px}
+  .wel-mid{gap:18px}.wel-left{display:none}.wel-div{display:none}
+  .boot-name{font-size:42px}
+  .win{min-width:0}
+}
+.win{padding:0}
+.win .title-bar{flex:none;cursor:move;touch-action:none}
+.win .title-bar-text{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win.inactive .title-bar{background:linear-gradient(180deg,#a9bde8,#8ba3d9 45%,#7d97cf)}
+.winbody.window-body{margin:0}
+#startbtn img{height:30px;display:block}
+</style>
 </head>
-
 <body>
-
-    <!-- Navigation -->
-    <header>
-        <a href="#" class="brand">
-            <span>W</span><span>a</span><span>y</span><span>n</span><span>e</span><span>.</span>
-        </a>
-
-        <nav class="nav">
-            <a href="#about">關於</a>
-            <a href="#skills">技能</a>
-            <a href="#discord">Discord</a>
-            <a href="#friends">友站</a>
-
-            <a href="https://github.com/Wayne27304"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="nav-button">
-                GitHub
-            </a>
-        </nav>
-    </header>
-
-    <main>
-
-        <!-- Hero -->
-        <div class="hero">
-
-            <img
-                src="images/wayne.png"
-                alt="Wayne Avatar"
-                class="avatar"
-            >
-
-            <div class="hero-logo">
-                <span>W</span><span>a</span><span>y</span><span>n</span><span>e</span>
-            </div>
-
-            <p class="hero-subtitle">
-                Hi, I'm Wayne.
-            </p>
-
-            <p class="hero-description">
-                Developer · Server Administrator · Photographer
-            </p>
-
-            <div class="social-links">
-
-                <a href="https://github.com/Wayne27304"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    GitHub
-                </a>
-
-                <a href="https://www.instagram.com/wayne27304/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Instagram
-                </a>
-
-                <a href="https://www.tiktok.com/@wayne273043"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    TikTok
-                </a>
-
-                <a href="https://discord.com/users/wayne273043"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Discord
-                </a>
-
-            </div>
-        </div>
-
-        <!-- About -->
-        <section id="about">
-            <div class="container">
-
-                <div class="section-heading">
-                    <h2><span class="dot"></span>關於我</h2>
-                    <p>About Me</p>
-                </div>
-
-                <div class="card about-card">
-
-                    <div>
-                        <h3>嗨，我是 Wayne！</h3>
-
-                        <p>
-                            一名熱衷於伺服器架設，
-                            明明不會還要當個死裝的傻逼。
-                        </p>
-
-                        <p>
-                            目前正在學習 Python，
-                            買了《Python 程式設計從入門到進階應用》。
-                        </p>
-
-                        <p>
-                            使用過 Ubuntu Linux、
-                            Docker 容器化部署、
-                            Pterodactyl 伺服器面板，
-                            但幾乎不會用 ovo。
-                        </p>
-
-                        <p>
-                            也架設過 Minecraft 伺服器
-                            與 Discord 機器人。
-                        </p>
-                    </div>
-
-                    <div class="about-info">
-
-                        <div class="info-item">
-                            <span>🌐</span>
-                            <div>
-                                <strong>個人網站</strong><br>
-                                <a href="https://wayne227304.dpdns.org"
-                                   target="_blank"
-                                   rel="noopener noreferrer">
-                                    wayne227304.dpdns.org
-                                </a>
-                            </div>
-                        </div>
-
-                        <div class="info-item">
-                            <span>🖥️</span>
-                            <div>
-                                <strong>免費託管</strong><br>
-                                <a href="https://wayhost.cc.cd"
-                                   target="_blank"
-                                   rel="noopener noreferrer">
-                                    wayhost.cc.cd
-                                </a>
-                            </div>
-                        </div>
-
-                        <div class="info-item">
-                            <span>📍</span>
-                            <div>
-                                <strong>Location</strong><br>
-                                Taiwan
-                            </div>
-                        </div>
-
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- Skills -->
-        <section id="skills">
-            <div class="container">
-
-                <div class="section-heading">
-                    <h2><span class="dot"></span>技術與工具</h2>
-                    <p>Skills & Technologies</p>
-                </div>
-
-                <div class="grid">
-
-                    <div class="card">
-                        <div class="card-icon">⌨</div>
-                        <h3>Web Development</h3>
-                        <p>程式語言與網站開發</p>
-
-                        <div class="skill-list">
-                            <span class="skill">Python</span>
-                            <span class="skill">HTML5</span>
-                            <span class="skill">Flask</span>
-                            <span class="skill">Discord.py</span>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-icon">☁</div>
-                        <h3>Infrastructure</h3>
-                        <p>伺服器與基礎設施</p>
-
-                        <div class="skill-list">
-                            <span class="skill">Ubuntu</span>
-                            <span class="skill">Docker</span>
-                            <span class="skill">Cloudflare</span>
-                            <span class="skill">Pterodactyl</span>
-                            <span class="skill">MySQL</span>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-icon">🎮</div>
-                        <h3>Gaming & Community</h3>
-                        <p>遊戲伺服器與社群</p>
-
-                        <div class="skill-list">
-                            <span class="skill">Minecraft</span>
-                            <span class="skill">Discord Bot</span>
-                            <span class="skill">Server Hosting</span>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-
-
-        <!-- Friends -->
-        <section id="friends">
-            <div class="container">
-
-                <div class="section-heading">
-                    <h2><span class="dot"></span>友站連結</h2>
-                    <p>Friends & Websites</p>
-                </div>
-
-                <div class="grid">
-
-                    <!-- Friend 1 -->
-                    <div class="card friend-card">
-
-                        <div class="friend-top">
-
-                            <img
-                                src="images/co2.png"
-                                alt="Co2 Avatar"
-                                class="friend-avatar"
-                                loading="lazy"
-                            >
-
-                            <div>
-                                <div class="friend-name">二氧化碳</div>
-                                <div class="friend-url">weiwei54321.github.io</div>
-                            </div>
-
-                        </div>
-
-                        <p>
-                            名字叫 co2，因為我覺得自己就像空氣裡的二氧化碳。
-                        </p>
-
-                        <a class="card-link"
-                           href="https://weiwei54321.github.io/"
-                           target="_blank"
-                           rel="noopener noreferrer">
-                            前往網站 →
-                        </a>
-
-                    </div>
-
-                    <!-- Friend 2 -->
-                    <div class="card friend-card">
-
-                        <div class="friend-top">
-                            <div class="friend-avatar">SB</div>
-
-                            <div>
-                                <div class="friend-name">友站</div>
-                                <div class="friend-url">example.org</div>
-                            </div>
-                        </div>
-
-                        <p>
-                            要上友站的請發郵件給我! (chat@wayne227304.dpdns.org)
-                        </p>
-
-                        <a class="card-link"
-                           href=""
-                           target="_blank"
-                           rel="noopener noreferrer">
-                            前往網站 →
-                        </a>
-
-                    </div>
-
-                    <!-- Friend 3 -->
-                    <div class="card friend-card">
-
-                        <div class="friend-top">
-                            <div class="friend-avatar">Gay</div>
-
-                            <div>
-                                <div class="friend-name">友站</div>
-                                <div class="friend-url">example.net</div>
-                            </div>
-                        </div>
-
-                        <p>
-                            要上友站的請發郵件給我! (chat@wayne227304.dpdns.org)
-                        </p>
-
-                        <a class="card-link"
-                           href=""
-                           target="_blank"
-                           rel="noopener noreferrer">
-                            前往網站 →
-                        </a>
-
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-    </main>
-        <!-- Discord -->
-        <section id="discord">
-            <div class="container">
-
-                <div class="section-heading">
-                    <h2><span class="dot"></span>Discord</h2>
-                </div>
-
-                <div class="card discord-card">
-
-                    <a href="https://discord.com/users/1515607700816265316"
-                       target="_blank"
-                       rel="noopener noreferrer">
-
-                        <img
-                            src="https://lanyard.cnrad.dev/api/1515607700816265316?showDisplayName=true"
-                            alt="Wayne Discord Presence"
-                            loading="lazy"
-                        >
-
-                    </a>
-                </div>
-
-            </div>
-        </section>
-    
-    <!-- Footer -->
-    <footer>
-        <div class="container footer-content">
-
-            <p>
-                © <span id="year"></span> Wayne
-            </p>
-
-            <div class="footer-links">
-
-                <a href="https://github.com/Wayne27304"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    GitHub
-                </a>
-
-                <a href="https://www.instagram.com/wayne27304/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Instagram
-                </a>
-
-                <a href="https://www.tiktok.com/@wayne273043"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    TikTok
-                </a>
-
-                <a href="https://discord.com/users/wayne273043"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Discord
-                </a>
-
-            </div>
-
-        </div>
-    </footer>
-
-    <script>
-        document.getElementById("year").textContent =
-            new Date().getFullYear();
-    </script>
-    
-<script src="intro.js"></script>
+<!-- 開機 -->
+<div id="boot" title="點一下跳過">
+  <div class="boot-logo">
+    <svg class="boot-flag" viewBox="0 0 150 118" aria-hidden="true">
+      <path d="M8 18 Q38 8 68 16 L68 52 Q38 44 8 54 Z" fill="#f65314"/>
+      <path d="M76 17 Q110 10 142 4 L142 42 Q110 48 76 53 Z" fill="#7fba00"/>
+      <path d="M8 62 Q38 52 68 60 L68 98 Q38 90 8 100 Z" fill="#00a4ef"/>
+      <path d="M76 61 Q110 56 142 50 L142 90 Q110 96 76 99 Z" fill="#ffbb00"/>
+    </svg>
+    <div class="boot-ms">Wayne</div>
+    <div class="boot-name">Wayne<span class="xp">XP</span></div>
+    <div class="boot-edition">個人網站版</div>
+  </div>
+  <div class="boot-bar"><div class="boot-blocks"><i></i><i></i><i></i></div></div>
+  <div class="boot-skip">點一下畫面可跳過開機動畫</div>
+  <div class="boot-foot"><span>Copyright © Wayne</span><span>Wayne</span></div>
+</div>
+
+<!-- 歡迎 -->
+<div id="welcome">
+  <div class="wel-band top"></div>
+  <div class="wel-mid">
+    <div class="wel-left">
+      <div class="wel-logo">Wayne<span class="xp">XP</span></div>
+      <p>若要開始，請點選您的使用者名稱</p>
+    </div>
+    <div class="wel-div"></div>
+    <div class="wel-user">
+      <img class="wel-avatar" src="https://cdn.jsdelivr.net/gh/ShizukuIchi/winXP@master/src/assets/windowsIcons/user.png" alt="Wayne" style="object-fit:cover">
+      <div><b>Wayne</b><span>正在載入個人設定…</span></div>
+    </div>
+  </div>
+  <div class="wel-title">歡迎使用</div>
+  <div class="wel-band bottom"></div>
+</div>
+
+<!-- 桌面 -->
+<div id="desktop">
+    <div id="icons"></div>
+  <div id="windows"></div>
+</div>
+
+<!-- 開始功能表 -->
+<div id="startmenu">
+  <div class="sm-head"><img class="wel-avatar" src="https://cdn.jsdelivr.net/gh/ShizukuIchi/winXP@master/src/assets/windowsIcons/user.png" alt="Wayne" style="object-fit:cover"><b>Wayne</b></div>
+  <div class="sm-body">
+    <div class="sm-left" id="sm-left"></div>
+    <div class="sm-right" id="sm-right"></div>
+  </div>
+  <div class="sm-foot">
+    <button id="btn-restart"><span class="pwr" style="background:linear-gradient(180deg,#8fd14f,#4c9428)">↻</span>重新啟動</button>
+    <button id="btn-shutdown"><span class="pwr" style="background:linear-gradient(180deg,#f3a08e,#d84b36)">⏻</span>關閉電腦</button>
+  </div>
+</div>
+
+<!-- 工作列 -->
+<div id="taskbar">
+  <button id="startbtn" style="background:none;box-shadow:none;padding:0 4px 0 0"><img src="https://cdn.jsdelivr.net/gh/ShizukuIchi/winXP@master/src/assets/windowsIcons/start.png" alt="開始"></button>
+  <div id="tasks"></div>
+  <div id="tray"><span id="clock">--:--</span></div>
+</div>
+
+<!-- 關機 -->
+<div id="shutdown">
+  <div class="wel-band top"></div>
+  <div class="wel-mid">
+    <h1 id="sd-title">Windows 正在關機…</h1>
+    <p id="sd-sub">正在儲存您的設定</p>
+  </div>
+  <div class="wel-band bottom"></div>
+</div>
+
+<script>
+const I = {
+  pc:'<img src="https://cdn.jsdelivr.net/gh/ShizukuIchi/winXP@master/src/assets/windowsIcons/676(32x32).png" alt="">',
+  note:'<img src="https://cdn.jsdelivr.net/gh/ShizukuIchi/winXP@master/src/assets/windowsIcons/327(32x32).png" alt="">',
+  panel:'<img src="https://cdn.jsdelivr.net/gh/ShizukuIchi/winXP@master/src/assets/windowsIcons/300(32x32).png" alt="">',
+  chat:'<img src="https://cdn.jsdelivr.net/gh/ShizukuIchi/winXP@master/src/assets/windowsIcons/msn.png" alt="">',
+  chart:'<img src="https://cdn.jsdelivr.net/gh/ShizukuIchi/winXP@master/src/assets/windowsIcons/308(32x32).png" alt="">',
+  doc:'<img src="https://cdn.jsdelivr.net/gh/ShizukuIchi/winXP@master/src/assets/windowsIcons/318(48x48).png" alt="">',
+  film:'<img src="https://cdn.jsdelivr.net/gh/ShizukuIchi/winXP@master/src/assets/windowsIcons/winamp.png" alt="">',
+  bin:'<img src="https://cdn.jsdelivr.net/gh/ShizukuIchi/winXP@master/src/assets/windowsIcons/128(16x16).png" alt="">',
+  globe:'<img src="https://cdn.jsdelivr.net/gh/ShizukuIchi/winXP@master/src/assets/windowsIcons/ie.png" alt="">',
+  heart:'<img src="https://cdn.jsdelivr.net/gh/ShizukuIchi/winXP@master/src/assets/windowsIcons/heart.png" alt="">'
+};
+
+const APPS = {
+  about:{title:'自我介紹 - 記事本',icon:'note',label:'自我介紹.txt',w:560,h:540,menu:true,body:`
+    <div class="about-head"><img class="avatar-big" src="https://cdn.jsdelivr.net/gh/ShizukuIchi/winXP@master/src/assets/windowsIcons/user.png" alt="Wayne" style="object-fit:cover">
+      <div><h2>Hi, I'm Wayne.</h2><p>Developer · Server Administrator · Photographer</p></div></div>
+    <p>嗨，我是 <b>Wayne</b>！一名熱衷於伺服器架設，明明不會還要當個死裝的傻逼。</p>
+    <p>目前正在學習 Python，買了《Python 程式設計從入門到進階應用》。使用過 Ubuntu Linux、Docker 容器化部署、Pterodactyl 伺服器面板，但幾乎不會用 ovo。也架設過 Minecraft 伺服器與 Discord 機器人。</p>
+    <p>這台「電腦」就是我的個人網站：開機動畫、桌面、視窗都可以點、可以拖，慢慢逛。桌面上的圖示雙擊開啟，開始功能表也能用。</p>
+    <table class="spec">
+      <tr><td>個人網站</td><td><a href="https://wayne227304.dpdns.org" target="_blank" rel="noopener">wayne227304.dpdns.org</a></td></tr>
+      <tr><td>免費託管</td><td><a href="https://wayhost.cc.cd" target="_blank" rel="noopener">wayhost.cc.cd</a>（我經營的 WayHost）</td></tr>
+      <tr><td>Location</td><td>Taiwan</td></tr>
+      <tr><td>Discord</td><td>wayne273043</td></tr>
+    </table>
+    <h3>找我</h3>
+    <p>
+      <a class="xpbtn" href="https://github.com/Wayne27304" target="_blank" rel="noopener">GitHub</a>
+      <a class="xpbtn" href="https://www.instagram.com/wayne27304/" target="_blank" rel="noopener">Instagram</a>
+      <a class="xpbtn" href="https://www.tiktok.com/@wayne273043" target="_blank" rel="noopener">TikTok</a>
+      <a class="xpbtn" href="https://discord.com/users/wayne273043" target="_blank" rel="noopener">Discord</a>
+    </p>`},
+  pc:{title:'我的電腦',icon:'pc',label:'我的電腦',w:540,h:460,menu:true,body:`
+    <h2>系統資訊</h2>
+    <table class="spec">
+      <tr><td>系統</td><td>Wayne XP 個人網站版</td></tr>
+      <tr><td>使用者</td><td>Wayne（系統管理員）</td></tr>
+      <tr><td>身分</td><td>Developer · Server Administrator · Photographer</td></tr>
+      <tr><td>所在地</td><td>Taiwan</td></tr>
+      <tr><td>經營中</td><td>WayHost 免費雲端託管</td></tr>
+    </table>
+    <h3>本機磁碟</h3>
+    <table class="spec">
+      <tr><td>官網 (W:)</td><td><a href="https://wayhost.cc.cd" target="_blank" rel="noopener">wayhost.cc.cd</a> — WayHost 免費託管</td></tr>
+      <tr><td>面板 (P:)</td><td><a href="https://panel.wayhost.cc.cd" target="_blank" rel="noopener">panel.wayhost.cc.cd</a></td></tr>
+      <tr><td>GitHub (G:)</td><td><a href="https://github.com/Wayne27304" target="_blank" rel="noopener">github.com/Wayne27304</a></td></tr>
+    </table>`},
+  skills:{title:'技術與工具 - Skills',icon:'chart',label:'我的技能',w:520,h:480,menu:true,body:`
+    <h2>技術與工具</h2>
+    <h3>⌨ Web Development — 程式語言與網站開發</h3>
+    <p><span class="xpbtn">Python</span><span class="xpbtn">HTML5</span><span class="xpbtn">Flask</span><span class="xpbtn">Discord.py</span></p>
+    <h3>☁ Infrastructure — 伺服器與基礎設施</h3>
+    <p><span class="xpbtn">Ubuntu</span><span class="xpbtn">Docker</span><span class="xpbtn">Cloudflare</span><span class="xpbtn">Pterodactyl</span><span class="xpbtn">MySQL</span></p>
+    <h3>🎮 Gaming &amp; Community — 遊戲伺服器與社群</h3>
+    <p><span class="xpbtn">Minecraft</span><span class="xpbtn">Discord Bot</span><span class="xpbtn">Server Hosting</span></p>
+    <p style="color:#666;margin-top:12px">幾乎不會用 ovo，但還是一直在架。</p>`},
+  friends:{title:'友站連結 - Friends',icon:'heart',label:'友站連結',w:520,h:460,menu:true,body:`
+    <h2>友站連結</h2>
+    <div class="svc"><span class="dot up"></span><b>二氧化碳</b><small>weiwei54321.github.io</small></div>
+    <p>名字叫 co2，因為我覺得自己就像空氣裡的二氧化碳。<br>
+    <a class="xpbtn" href="https://weiwei54321.github.io/" target="_blank" rel="noopener">前往網站 →</a></p>
+    <div class="svc"><span class="dot"></span><b>SB 友站</b><small>example.org</small></div>
+    <p>要上友站的請發郵件給我！<br>
+    <a class="xpbtn" href="mailto:chat@wayne227304.dpdns.org">chat@wayne227304.dpdns.org</a></p>`},
+  music:{title:'way.mp3 - Windows Media Player',icon:'film',label:'音樂.mp3',w:480,h:300,body:`
+    <p style="color:#444">Wayne 的網站音樂，按播放開始。</p>
+    <audio src="way.mp3" controls style="width:100%;margin-top:8px"></audio>`},
+  github:{title:'GitHub',icon:'globe',label:'GitHub',link:'https://github.com/Wayne27304'},
+  instagram:{title:'Instagram',icon:'heart',label:'Instagram',link:'https://www.instagram.com/wayne27304/'},
+  tiktok:{title:'TikTok',icon:'film',label:'TikTok',link:'https://www.tiktok.com/@wayne273043'},
+  discord:{title:'Discord',icon:'chat',label:'Discord',link:'https://discord.com/users/wayne273043'},
+  wayhost:{title:'WayHost 免費託管',icon:'panel',label:'WayHost',link:'https://wayhost.cc.cd'},
+  bin:{title:'資源回收筒',icon:'bin',label:'資源回收筒',w:460,h:320,menu:true,body:`
+    <h2>資源回收筒</h2>
+    <table class="spec">
+      <tr><td>舊版個人網站</td><td>已刪除（太醜了，換成 XP）</td></tr>
+    </table>
+    <p style="margin-top:10px;color:#666">回收筒已清空。這個桌面就是新版，謝謝收看。</p>`}
+};
+const DESKTOP = ['pc','about','skills','friends','music','github','instagram','tiktok','discord','wayhost','bin'];
+const SM_LEFT = [
+  ['about','自我介紹','認識 Wayne'],
+  ['skills','我的技能','技術與工具'],
+  ['friends','友站連結','Friends & Websites'],
+  ['music','音樂','way.mp3']
+];
+const SM_RIGHT = [
+  ['pc','我的電腦'],['github','GitHub'],['wayhost','WayHost'],['bin','資源回收筒']
+];
+
+
+const $ = s => document.querySelector(s);
+let zTop = 10, cascade = 0;
+const openWins = {};   // id -> {el, task, minimized, prevRect}
+
+function focusWin(id){
+  for (const k in openWins){
+    openWins[k].el.classList.toggle('inactive', k !== id);
+    openWins[k].task.classList.toggle('active', k === id && !openWins[k].minimized);
+  }
+  if (openWins[id]) openWins[id].el.style.zIndex = ++zTop;
+}
+function openApp(id){
+  const app = APPS[id];
+  if (app.link){ window.open(app.link, '_blank', 'noopener'); return; }
+  if (openWins[id]){
+    const w = openWins[id];
+    w.minimized = false; w.el.style.display = 'flex'; focusWin(id); return;
+  }
+  const desk = $('#desktop');
+  const W = Math.min(app.w || 540, desk.clientWidth - 16);
+  const H = Math.min(app.h || 460, desk.clientHeight - 16);
+  const off = (cascade++ % 6) * 26;
+  const el = document.createElement('div');
+  el.className = 'win window';
+  el.style.cssText = `width:${W}px;height:${H}px;left:${Math.max(6,(desk.clientWidth-W)/2 + off - 40)}px;top:${Math.max(6,(desk.clientHeight-H)/2 + off - 50)}px;z-index:${++zTop}`;
+  el.innerHTML = `
+    <div class="title-bar">${I[app.icon]}<span class="title-bar-text">${app.title}</span>
+      <span class="title-bar-controls">
+        <button data-act="min" aria-label="Minimize" title="最小化"></button>
+        <button data-act="max" aria-label="Maximize" title="最大化"></button>
+        <button data-act="close" aria-label="Close" title="關閉"></button>
+      </span></div>
+    ${app.menu ? '<div class="menubar"><span>檔案(F)</span><span>編輯(E)</span><span>檢視(V)</span><span>說明(H)</span></div>' : ''}
+    <div class="winbody window-body">${app.body}</div>`;
+  $('#windows').appendChild(el);
+
+  const task = document.createElement('button');
+  task.className = 'task active';
+  task.innerHTML = `${I[app.icon]}<span>${app.title}</span>`;
+  $('#tasks').appendChild(task);
+  openWins[id] = {el, task, minimized:false, maxed:false, prevRect:null};
+
+  el.addEventListener('pointerdown', () => focusWin(id));
+  task.addEventListener('click', () => {
+    const w = openWins[id];
+    if (w.minimized){ w.minimized = false; el.style.display = 'flex'; focusWin(id); }
+    else if (el.classList.contains('inactive')) focusWin(id);
+    else { w.minimized = true; el.style.display = 'none'; task.classList.remove('active'); }
+  });
+  el.querySelectorAll('.title-bar-controls button').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    const w = openWins[id];
+    if (b.dataset.act === 'close'){
+      el.remove(); task.remove(); delete openWins[id];
+      const rest = Object.keys(openWins);
+      if (rest.length) focusWin(rest[rest.length-1]);
+    } else if (b.dataset.act === 'min'){
+      w.minimized = true; el.style.display = 'none'; task.classList.remove('active');
+    } else {
+      if (!w.maxed){
+        w.prevRect = el.style.cssText;
+        el.style.cssText = `left:0;top:0;width:100%;height:100%;z-index:${el.style.zIndex};border-radius:0`;
+        w.maxed = true;
+      } else { el.style.cssText = w.prevRect; w.maxed = false; }
+    }
+  }));
+  // 拖曳
+  const bar = el.querySelector('.title-bar');
+  bar.addEventListener('pointerdown', e => {
+    if (e.target.closest('.title-bar-controls button') || openWins[id].maxed) return;
+    const sx = e.clientX - el.offsetLeft, sy = e.clientY - el.offsetTop;
+    const move = ev => {
+      el.style.left = Math.min(Math.max(-el.offsetWidth + 90, ev.clientX - sx), desk.clientWidth - 60) + 'px';
+      el.style.top  = Math.min(Math.max(0, ev.clientY - sy), desk.clientHeight - 34) + 'px';
+    };
+    const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); };
+    addEventListener('pointermove', move); addEventListener('pointerup', up);
+  });
+  bar.addEventListener('dblclick', e => {
+    if (!e.target.closest('.title-bar-controls button')) el.querySelector('[data-act="max"]').click();
+  });
+  focusWin(id);
+}
+
+/* 桌面圖示 */
+const iconsEl = $('#icons');
+DESKTOP.forEach(id => {
+  const app = APPS[id];
+  const b = document.createElement('button');
+  b.className = 'icon';
+  b.innerHTML = `${I[app.icon]}<span>${app.label}</span>`;
+  let lastTap = 0;
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.icon.sel').forEach(x => x.classList.remove('sel'));
+    b.classList.add('sel');
+    const now = Date.now();
+    if (now - lastTap < 450 || matchMedia('(pointer:coarse)').matches) openApp(id);
+    lastTap = now;
+  });
+  iconsEl.appendChild(b);
+});
+$('#desktop').addEventListener('pointerdown', e => {
+  if (e.target.id === 'desktop' || e.target.id === 'bliss' || e.target.closest('#icons') === null && !e.target.closest('.win'))
+    document.querySelectorAll('.icon.sel').forEach(x => x.classList.remove('sel'));
+});
+
+/* 開始功能表 */
+function smItem(id, name, sub){
+  const a = document.createElement('button');
+  a.className = 'sm-item';
+  a.innerHTML = `${I[APPS[id].icon]}<span><b>${name}</b>${sub ? `<small>${sub}</small>` : ''}</span>`;
+  a.addEventListener('click', () => { toggleStart(false); openApp(id); });
+  return a;
+}
+SM_LEFT.forEach(([id,n,s]) => $('#sm-left').appendChild(smItem(id,n,s)));
+SM_RIGHT.forEach(([id,n]) => $('#sm-right').appendChild(smItem(id,n)));
+const sm = $('#startmenu');
+function toggleStart(force){
+  sm.classList.toggle('show', force !== undefined ? force : !sm.classList.contains('show'));
+}
+$('#startbtn').addEventListener('click', e => { e.stopPropagation(); toggleStart(); });
+document.addEventListener('pointerdown', e => {
+  if (sm.classList.contains('show') && !e.target.closest('#startmenu') && !e.target.closest('#startbtn')) toggleStart(false);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleStart(false); });
+
+/* 時鐘 */
+function tick(){
+  const d = new Date();
+  let h = d.getHours(); const ap = h < 12 ? '上午' : '下午'; h = h % 12 || 12;
+  $('#clock').textContent = `${ap} ${h}:${String(d.getMinutes()).padStart(2,'0')}`;
+}
+tick(); setInterval(tick, 15000);
+
+/* 開機流程 */
+let booted = false;
+function enterDesktop(){
+  if (booted) return; booted = true;
+  $('#welcome').classList.add('gone');
+  $('#desktop').classList.add('show');
+  $('#taskbar').classList.add('show');
+  setTimeout(() => { $('#welcome').style.display = 'none'; openApp('about'); }, 420);
+}
+function bootSequence(){
+  booted = false;
+  const boot = $('#boot'), wel = $('#welcome');
+  boot.style.display = 'flex'; boot.classList.remove('gone');
+  wel.style.display = ''; wel.classList.remove('show','gone');
+  $('#desktop').classList.remove('show');
+  $('#taskbar').classList.remove('show');
+  const toWelcome = () => {
+    boot.classList.add('gone');
+    setTimeout(() => { boot.style.display = 'none'; wel.classList.add('show'); }, 460);
+    setTimeout(enterDesktop, 2100);
+  };
+  boot._timer = setTimeout(toWelcome, 2900);
+  boot.onclick = () => { clearTimeout(boot._timer); toWelcome(); };
+}
+bootSequence();
+
+/* 重新啟動 / 關機 */
+function shutdown(restart){
+  toggleStart(false);
+  const sd = $('#shutdown');
+  $('#sd-title').textContent = restart ? 'Windows 正在重新啟動…' : 'Windows 正在關機…';
+  $('#sd-sub').textContent = '正在儲存您的設定';
+  sd.classList.add('show');
+  setTimeout(() => {
+    if (restart){
+      sd.classList.remove('show');
+      Object.keys(openWins).forEach(id => { openWins[id].el.remove(); openWins[id].task.remove(); delete openWins[id]; });
+      cascade = 0; bootSequence();
+    } else {
+      $('#sd-title').textContent = '現在您可以安全地關閉電腦了';
+      $('#sd-sub').textContent = '點一下畫面重新開機';
+      sd.onclick = () => { sd.onclick = null; sd.classList.remove('show');
+        Object.keys(openWins).forEach(id => { openWins[id].el.remove(); openWins[id].task.remove(); delete openWins[id]; });
+        cascade = 0; bootSequence(); };
+    }
+  }, 1700);
+}
+$('#btn-restart').addEventListener('click', () => shutdown(true));
+$('#btn-shutdown').addEventListener('click', () => shutdown(false));
+</script>
 </body>
 </html>
