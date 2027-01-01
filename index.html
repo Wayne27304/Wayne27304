@@ -510,63 +510,171 @@ textarea {
 
 <div id="welcome"><div class="wel-text">welcome</div></div>
 
+<style>
+.appwin{display:none;background:#ece9d8}
+.appwin .win-body{overflow:auto;padding:14px 16px;color:#000;font-family:Tahoma,"Microsoft JhengHei",sans-serif;font-size:14px;line-height:1.65;height:calc(100% - 62px)}
+.appwin h2{font-size:20px;margin:0 0 6px}
+.appwin h3{font-size:15px;margin:14px 0 5px;color:#0b3fa8}
+.appwin p{margin:0 0 8px}
+.about-head{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.about-head img{width:72px;height:72px;border:2px solid #f0a13c;border-radius:8px}
+.about-head h2{font-size:24px;margin:0}
+.about-head p{margin:2px 0 0;color:#444}
+.xpbtn{display:inline-block;padding:5px 16px;margin:3px 5px 3px 0;background:linear-gradient(180deg,#fff,#ecebe5 45%,#ddd8c4);border:1px solid #003c74;border-radius:4px;color:#000;text-decoration:none;font-size:14px;box-shadow:inset 0 0 0 1px #fff;cursor:pointer;font-family:inherit}
+.xpbtn:hover{box-shadow:inset 0 0 0 2px #f9c86b}
+.spec{width:100%;border-collapse:collapse;background:#fff;border:1px solid #a0a0a0}
+.spec td{border-bottom:1px solid #e4e0d2;padding:6px 10px;vertical-align:top}
+.spec td:first-child{width:110px;font-weight:700;background:#f4f2e7;color:#0b3fa8}
+.svc{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #c8c4b4;border-radius:4px;padding:8px 11px;margin-bottom:7px;color:#000}
+.svc .dot{width:11px;height:11px;border-radius:50%;background:#bbb;flex:none}
+.svc .dot.up{background:#39c53d}
+.svc b{flex:1}
+.svc small{color:#555}
+.icon .icon-name{width:96px}
+</style>
 <div id="desktop-screen">
     <div class="desktop">
-        <div class="icon wayne-docs">
+        <div class="icon" data-app="about">
             <img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/documents.png" alt="">
-            <div class="icon-name">Wayne</div>
+            <div class="icon-name">自我介紹</div>
         </div>
-        <div class="icon my-computer">
+        <div class="icon" data-app="friends">
+            <img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/folder.png" alt="">
+            <div class="icon-name">友站連結</div>
+        </div>
+        <div class="icon" data-app="skills">
+            <img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/file.png" alt="">
+            <div class="icon-name">我的技能</div>
+        </div>
+        <div class="icon" data-link="https://wayhost.cc.cd">
             <img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/computer.png" alt="">
-            <div class="icon-name">My Computer</div>
+            <div class="icon-name">WayHost 免費託管</div>
         </div>
-        <div class="icon my-network">
-            <img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/network.png" alt="">
-            <div class="icon-name">My Network</div>
-        </div>
-        <div class="icon note-pad">
-            <img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/notepad.png" alt="">
-            <div class="icon-name">自我介紹.txt</div>
-        </div>
-        <div class="icon ie-icon">
+        <div class="icon" data-link="https://github.com/Wayne27304">
             <img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/ie.png" alt="">
-            <div class="icon-name">Internet Explorer</div>
+            <div class="icon-name">我的 GitHub</div>
         </div>
-        <div class="icon recycle-bin">
+        <div class="icon" data-link="https://discord.com/users/wayne273043">
+            <img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/network.png" alt="">
+            <div class="icon-name">Discord 找我</div>
+        </div>
+        <div class="icon" data-app="music">
+            <img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/chrome.png" alt="">
+            <div class="icon-name">網站音樂</div>
+        </div>
+        <div class="icon recycle-bin" data-app="bin">
             <img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/recycle.png" alt="">
-            <div class="icon-name">Recycle Bin</div>
+            <div class="icon-name">資源回收筒</div>
         </div>
     </div>
 
-    <div class="window" id="about-window">
+    <div class="window appwin" id="win-about" data-title="自我介紹" data-icon="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/documents.png">
         <div class="title-bar">
-            <div><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/notepad.png" alt=""> 自我介紹.txt - Notepad</div>
-            <div class="controls">
-                <button class="cls" title="關閉"></button>
-                <button class="max" title="最大化"></button>
-                <button class="min" title="最小化"></button>
+            <div><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/documents.png" alt=""> 自我介紹</div>
+            <div class="controls"><button class="cls" title="關閉"></button><button class="max" title="最大化"></button><button class="min" title="最小化"></button></div>
+        </div>
+        <div class="menu-bar"><span>檔案(F)</span><span>編輯(E)</span><span>檢視(V)</span><span>說明(H)</span></div>
+        <div class="win-body">
+            <div class="about-head">
+                <img src="https://cdn.jsdelivr.net/gh/ShizukuIchi/winXP@master/src/assets/windowsIcons/user.png" alt="Wayne">
+                <div><h2>Hi, I'm Wayne.</h2><p>Developer · Server Administrator · Photographer</p></div>
             </div>
+            <p>嗨，我是 <b>Wayne</b>！一名熱衷於伺服器架設，明明不會還要當個死裝的傻逼。</p>
+            <p>目前正在學習 Python，買了《Python 程式設計從入門到進階應用》。使用過 Ubuntu Linux、Docker 容器化部署、Pterodactyl 伺服器面板，但幾乎不會用 ovo。也架設過 Minecraft 伺服器與 Discord 機器人。</p>
+            <table class="spec">
+                <tr><td>個人網站</td><td><a href="https://wayne227304.dpdns.org" target="_blank" rel="noopener">wayne227304.dpdns.org</a></td></tr>
+                <tr><td>免費託管</td><td><a href="https://wayhost.cc.cd" target="_blank" rel="noopener">wayhost.cc.cd</a>（我經營的 WayHost）</td></tr>
+                <tr><td>所在地</td><td>Taiwan</td></tr>
+                <tr><td>Discord</td><td>wayne273043</td></tr>
+            </table>
+            <h3>找我</h3>
+            <p>
+                <a class="xpbtn" href="https://github.com/Wayne27304" target="_blank" rel="noopener">GitHub</a>
+                <a class="xpbtn" href="https://www.instagram.com/wayne27304/" target="_blank" rel="noopener">Instagram</a>
+                <a class="xpbtn" href="https://www.tiktok.com/@wayne273043" target="_blank" rel="noopener">TikTok</a>
+                <a class="xpbtn" href="https://discord.com/users/wayne273043" target="_blank" rel="noopener">Discord</a>
+            </p>
+            <p style="color:#666">桌面圖示雙擊開啟，開始功能表也能用，慢慢逛。</p>
         </div>
-        <div class="menu-bar">
-            <span>File</span><span>Edit</span><span>Format</span><span>View</span><span>Help</span>
+    </div>
+
+    <div class="window appwin" id="win-friends" data-title="友站連結" data-icon="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/folder.png">
+        <div class="title-bar">
+            <div><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/folder.png" alt=""> 友站連結</div>
+            <div class="controls"><button class="cls" title="關閉"></button><button class="max" title="最大化"></button><button class="min" title="最小化"></button></div>
         </div>
-        <textarea spellcheck="false"></textarea>
+        <div class="menu-bar"><span>檔案(F)</span><span>編輯(E)</span><span>檢視(V)</span><span>說明(H)</span></div>
+        <div class="win-body">
+            <h2>友站連結</h2>
+            <div class="svc"><span class="dot up"></span><b>二氧化碳</b><small>weiwei54321.github.io</small></div>
+            <p>名字叫 co2，因為我覺得自己就像空氣裡的二氧化碳。<br>
+            <a class="xpbtn" href="https://weiwei54321.github.io/" target="_blank" rel="noopener">前往網站 →</a></p>
+            <div class="svc"><span class="dot"></span><b>SB 友站</b><small>example.org</small></div>
+            <p>要上友站的請發郵件給我！<br>
+            <a class="xpbtn" href="mailto:chat@wayne227304.dpdns.org">chat@wayne227304.dpdns.org</a></p>
+        </div>
+    </div>
+
+    <div class="window appwin" id="win-skills" data-title="我的技能" data-icon="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/file.png">
+        <div class="title-bar">
+            <div><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/file.png" alt=""> 我的技能</div>
+            <div class="controls"><button class="cls" title="關閉"></button><button class="max" title="最大化"></button><button class="min" title="最小化"></button></div>
+        </div>
+        <div class="menu-bar"><span>檔案(F)</span><span>編輯(E)</span><span>檢視(V)</span><span>說明(H)</span></div>
+        <div class="win-body">
+            <h2>技術與工具</h2>
+            <h3>⌨ 網站開發</h3>
+            <p><span class="xpbtn">Python</span><span class="xpbtn">HTML5</span><span class="xpbtn">Flask</span><span class="xpbtn">Discord.py</span></p>
+            <h3>☁ 伺服器與基礎設施</h3>
+            <p><span class="xpbtn">Ubuntu</span><span class="xpbtn">Docker</span><span class="xpbtn">Cloudflare</span><span class="xpbtn">Pterodactyl</span><span class="xpbtn">MySQL</span></p>
+            <h3>🎮 遊戲伺服器與社群</h3>
+            <p><span class="xpbtn">Minecraft</span><span class="xpbtn">Discord Bot</span><span class="xpbtn">Server Hosting</span></p>
+            <p style="color:#666;margin-top:12px">幾乎不會用 ovo，但還是一直在架。</p>
+        </div>
+    </div>
+
+    <div class="window appwin" id="win-music" data-title="網站音樂" data-icon="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/chrome.png">
+        <div class="title-bar">
+            <div><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/chrome.png" alt=""> 網站音樂</div>
+            <div class="controls"><button class="cls" title="關閉"></button><button class="max" title="最大化"></button><button class="min" title="最小化"></button></div>
+        </div>
+        <div class="menu-bar"><span>檔案(F)</span><span>播放(P)</span><span>說明(H)</span></div>
+        <div class="win-body">
+            <h2>way.mp3</h2>
+            <p>Wayne 的網站音樂，按播放開始。</p>
+            <audio src="way.mp3" controls style="width:100%;margin-top:8px"></audio>
+        </div>
+    </div>
+
+    <div class="window appwin" id="win-bin" data-title="資源回收筒" data-icon="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/recycle.png">
+        <div class="title-bar">
+            <div><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/recycle.png" alt=""> 資源回收筒</div>
+            <div class="controls"><button class="cls" title="關閉"></button><button class="max" title="最大化"></button><button class="min" title="最小化"></button></div>
+        </div>
+        <div class="menu-bar"><span>檔案(F)</span><span>編輯(E)</span><span>檢視(V)</span><span>說明(H)</span></div>
+        <div class="win-body">
+            <h2>資源回收筒</h2>
+            <table class="spec">
+                <tr><td>舊版個人網站</td><td>已刪除（太醜了，換成 XP）</td></tr>
+            </table>
+            <p style="margin-top:10px;color:#666">回收筒已清空。這個桌面就是新版，謝謝收看。</p>
+        </div>
     </div>
 
     <div id="start-menu">
         <div class="sm-head"><img src="https://cdn.jsdelivr.net/gh/ShizukuIchi/winXP@master/src/assets/windowsIcons/user.png" alt=""><b>Wayne</b></div>
         <div class="sm-body">
             <div class="sm-left">
-                <button class="sm-item" data-link="https://github.com/Wayne27304"><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/ie.png" alt="">GitHub</button>
-                <button class="sm-item" data-link="https://www.instagram.com/wayne27304/"><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/folder.png" alt="">Instagram</button>
-                <button class="sm-item" data-link="https://www.tiktok.com/@wayne273043"><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/chrome.png" alt="">TikTok</button>
-                <button class="sm-item" data-link="https://discord.com/users/wayne273043"><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/network.png" alt="">Discord</button>
+                <button class="sm-item" data-app="about"><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/documents.png" alt="">自我介紹</button>
+                <button class="sm-item" data-app="friends"><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/folder.png" alt="">友站連結</button>
+                <button class="sm-item" data-app="skills"><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/file.png" alt="">我的技能</button>
+                <button class="sm-item" data-app="music"><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/chrome.png" alt="">網站音樂</button>
             </div>
             <div class="sm-right">
                 <button class="sm-item" data-link="https://wayhost.cc.cd"><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/computer.png" alt="">WayHost 免費託管</button>
                 <button class="sm-item" data-link="https://panel.wayhost.cc.cd"><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/file.png" alt="">控制面板</button>
-                <button class="sm-item" id="sm-about"><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/notepad.png" alt="">自我介紹.txt</button>
-                <button class="sm-item" data-link="https://weiwei54321.github.io/"><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/documents.png" alt="">友站：二氧化碳</button>
+                <button class="sm-item" data-link="https://github.com/Wayne27304"><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/ie.png" alt="">我的 GitHub</button>
+                <button class="sm-item" data-link="https://discord.com/users/wayne273043"><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/network.png" alt="">Discord 找我</button>
             </div>
         </div>
         <div class="sm-foot">
@@ -577,12 +685,7 @@ textarea {
 
     <div class="taskbar">
         <div class="start-button" id="start-button"><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/logo.svg" alt=""> start</div>
-        <div class="opened-tabs">
-            <div class="open-tab" data-link="https://github.com/Wayne27304"><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/documents.png" alt=""> Wayne</div>
-            <div class="open-tab" data-link="https://wayhost.cc.cd"><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/computer.png" alt=""> My Computer</div>
-            <div class="open-tab" data-link="https://discord.com/users/wayne273043"><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/network.png" alt=""> My Network</div>
-            <div class="open-tab readme active"><img src="https://cdn.jsdelivr.net/gh/faisalAkhtar/windows-xp@master/assets/notepad.png" alt=""> 自我介紹.txt</div>
-        </div>
+        <div class="opened-tabs" id="opened-tabs"></div>
         <div class="time">--:--</div>
     </div>
 </div>
@@ -605,6 +708,7 @@ function toWelcome(){
 function toDesktop(){
     if(stage!==1)return;stage=2;
     welcome.style.display='none';desk.style.display='block';
+    openApp('about');
 }
 function boot(){
     stage=0;timers.forEach(clearTimeout);timers=[];
@@ -621,6 +725,63 @@ function tick(){
 }
 tick();setInterval(tick,20000);
 
+/* 視窗管理 */
+var zTop=10,openTabs={};
+function focusWin(id){
+    var w=document.getElementById('win-'+id);
+    w.style.zIndex=++zTop;
+    Object.keys(openTabs).forEach(function(k){openTabs[k].classList.toggle('active',k===id);});
+}
+function openApp(id){
+    var w=document.getElementById('win-'+id);
+    w.style.display='block';w.classList.remove('minimized');
+    if(!openTabs[id]){
+        var tab=document.createElement('div');
+        tab.className='open-tab';
+        tab.innerHTML='<img src="'+w.getAttribute('data-icon')+'" alt=""> '+w.getAttribute('data-title');
+        tab.addEventListener('click',function(){
+            if(w.style.display==='none'||w.classList.contains('minimized')){
+                w.style.display='block';w.classList.remove('minimized');focusWin(id);
+            }else{
+                w.classList.add('minimized');tab.classList.remove('active');
+            }
+        });
+        document.getElementById('opened-tabs').appendChild(tab);
+        openTabs[id]=tab;
+    }
+    focusWin(id);
+}
+document.querySelectorAll('.appwin').forEach(function(w){
+    var id=w.id.replace('win-','');
+    w.addEventListener('pointerdown',function(){focusWin(id);});
+    w.querySelector('.cls').addEventListener('click',function(){
+        w.style.display='none';
+        if(openTabs[id]){openTabs[id].remove();delete openTabs[id];}
+    });
+    w.querySelector('.max').addEventListener('click',function(){w.classList.toggle('maximized');});
+    w.querySelector('.min').addEventListener('click',function(){
+        w.classList.add('minimized');
+        if(openTabs[id])openTabs[id].classList.remove('active');
+    });
+    var pos1=0,pos2=0,pos3=0,pos4=0;
+    w.querySelector('.title-bar').addEventListener('pointerdown',function(e){
+        if(e.target.closest('.controls')||w.classList.contains('maximized'))return;
+        e.preventDefault();
+        var r=w.getBoundingClientRect();
+        w.style.transform='none';w.style.left=r.left+'px';w.style.top=r.top+'px';
+        pos3=e.clientX;pos4=e.clientY;
+        document.addEventListener('pointerup',stop);
+        document.addEventListener('pointermove',move);
+    });
+    function move(e){
+        pos1=pos3-e.clientX;pos2=pos4-e.clientY;pos3=e.clientX;pos4=e.clientY;
+        w.style.top=(w.offsetTop-pos2)+'px';
+        w.style.left=(w.offsetLeft-pos1)+'px';
+    }
+    function stop(){document.removeEventListener('pointerup',stop);document.removeEventListener('pointermove',move);}
+});
+
+/* 桌面圖示 */
 document.querySelector('.desktop').addEventListener('click',function(){
     document.querySelectorAll('.icon').forEach(function(e){e.classList.remove('selected');});
     document.getElementById('start-menu').classList.remove('show');
@@ -633,113 +794,40 @@ document.querySelectorAll('.icon').forEach(function(icon){
             icon.classList.add('selected');
         },1);
     });
-});
-function dbl(el,fn){
     var last=0;
-    el.addEventListener('dblclick',fn);
-    el.addEventListener('click',function(){
+    function act(){
+        if(icon.getAttribute('data-app'))openApp(icon.getAttribute('data-app'));
+        else if(icon.getAttribute('data-link'))window.open(icon.getAttribute('data-link'),'_blank','noopener');
+    }
+    icon.addEventListener('dblclick',act);
+    icon.addEventListener('click',function(){
         var now=Date.now();
-        if(matchMedia('(pointer:coarse)').matches&&now-last<450)fn();
+        if(matchMedia('(pointer:coarse)').matches&&now-last<450)act();
         last=now;
     });
-}
-function openLink(u){window.open(u,'_blank','noopener');}
-dbl(document.querySelector('.wayne-docs'),function(){openLink('https://github.com/Wayne27304');});
-dbl(document.querySelector('.my-computer'),function(){openLink('https://wayhost.cc.cd');});
-dbl(document.querySelector('.my-network'),function(){openLink('https://discord.com/users/wayne273043');});
-dbl(document.querySelector('.ie-icon'),function(){openLink('https://wayhost.cc.cd');});
-function showAbout(){
-    var w=document.getElementById('about-window'),tab=document.querySelector('.readme');
-    w.style.display='block';w.classList.remove('minimized');
-    tab.style.display='';tab.classList.add('active');
-}
-dbl(document.querySelector('.note-pad'),showAbout);
-
-var win=document.getElementById('about-window'),tab=document.querySelector('.readme');
-document.querySelector('.max').addEventListener('click',function(){win.classList.toggle('maximized');});
-document.querySelector('.min').addEventListener('click',function(){tab.classList.toggle('active');win.classList.toggle('minimized');});
-tab.addEventListener('click',function(){
-    if(win.style.display==='none'){showAbout();return;}
-    tab.classList.toggle('active');win.classList.toggle('minimized');
 });
-document.querySelector('.cls').addEventListener('click',function(){tab.style.display='none';win.style.display='none';});
 
-document.querySelectorAll('[data-link]').forEach(function(el){
-    el.addEventListener('click',function(){openLink(el.getAttribute('data-link'));});
-});
+/* 開始功能表 */
 var sm=document.getElementById('start-menu');
 document.getElementById('start-button').addEventListener('click',function(e){e.stopPropagation();sm.classList.toggle('show');});
 sm.addEventListener('click',function(e){e.stopPropagation();});
-document.getElementById('sm-about').addEventListener('click',function(){sm.classList.remove('show');showAbout();});
+sm.querySelectorAll('[data-app]').forEach(function(el){
+    el.addEventListener('click',function(){sm.classList.remove('show');openApp(el.getAttribute('data-app'));});
+});
+sm.querySelectorAll('[data-link]').forEach(function(el){
+    el.addEventListener('click',function(){sm.classList.remove('show');window.open(el.getAttribute('data-link'),'_blank','noopener');});
+});
 document.getElementById('btn-restart').addEventListener('click',function(){sm.classList.remove('show');boot();});
 document.getElementById('btn-shutdown').addEventListener('click',function(){
     sm.classList.remove('show');
     desk.style.display='none';welcome.style.display='block';
     document.querySelector('.wel-text').textContent='Windows 正在關機…';
     setTimeout(function(){
-        welcome.style.display='none';loading.style.display='block';
+        welcome.style.display='none';
         document.querySelector('.wel-text').textContent='welcome';
-        stage=0;timers.forEach(clearTimeout);timers=[setTimeout(toWelcome,3200)];
+        boot();
     },1600);
 });
-
-document.querySelector('textarea').value=[
-"Hi, I'm Wayne.",
-"Developer · Server Administrator · Photographer",
-"================================================",
-"",
-"嗨，我是 Wayne！",
-"一名熱衷於伺服器架設，明明不會還要當個死裝的傻逼。",
-"",
-"目前正在學習 Python，買了《Python 程式設計從入門到進階應用》。",
-"使用過 Ubuntu Linux、Docker 容器化部署、Pterodactyl 伺服器面板，",
-"但幾乎不會用 ovo。",
-"也架設過 Minecraft 伺服器與 Discord 機器人。",
-"",
-"【我的網站】",
-"個人網站：https://wayne227304.dpdns.org",
-"免費託管：https://wayhost.cc.cd （我經營的 WayHost）",
-"Location：Taiwan",
-"",
-"【技術與工具】",
-"Web：Python / HTML5 / Flask / Discord.py",
-"Infrastructure：Ubuntu / Docker / Cloudflare / Pterodactyl / MySQL",
-"Gaming：Minecraft / Discord Bot / Server Hosting",
-"",
-"【找我】",
-"GitHub：https://github.com/Wayne27304",
-"Instagram：https://www.instagram.com/wayne27304/",
-"TikTok：https://www.tiktok.com/@wayne273043",
-"Discord：wayne273043",
-"",
-"【友站】",
-"二氧化碳：https://weiwei54321.github.io/",
-"名字叫 co2，因為我覺得自己就像空氣裡的二氧化碳。",
-"要上友站的請發郵件給我：chat@wayne227304.dpdns.org",
-"",
-"------------------------------------------------",
-"桌面圖示雙擊開啟，開始功能表也能用，慢慢逛。",
-"這個視窗可以拖曳、最小化、最大化、關閉。"
-].join("\n");
-
-(function dragWindow(elmnt){
-    var pos1=0,pos2=0,pos3=0,pos4=0;
-    document.querySelector('.title-bar').addEventListener('pointerdown',function(e){
-        if(e.target.closest('.controls')||elmnt.classList.contains('maximized'))return;
-        e.preventDefault();
-        var r=elmnt.getBoundingClientRect();
-        elmnt.style.transform='none';elmnt.style.left=r.left+'px';elmnt.style.top=r.top+'px';
-        pos3=e.clientX;pos4=e.clientY;
-        document.addEventListener('pointerup',stop);
-        document.addEventListener('pointermove',move);
-    });
-    function move(e){
-        pos1=pos3-e.clientX;pos2=pos4-e.clientY;pos3=e.clientX;pos4=e.clientY;
-        elmnt.style.top=(elmnt.offsetTop-pos2)+'px';
-        elmnt.style.left=(elmnt.offsetLeft-pos1)+'px';
-    }
-    function stop(){document.removeEventListener('pointerup',stop);document.removeEventListener('pointermove',move);}
-})(win);
 </script>
 </body>
 </html>
