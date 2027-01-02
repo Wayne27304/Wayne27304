@@ -533,9 +533,11 @@ textarea {
 .svc b{flex:1}
 .svc small{color:#555}
 .icon .icon-name{width:96px;white-space:normal;height:auto;line-height:16px;text-shadow:1px 1px 2px #000}
+#mine-flagmode{display:none}
 #mine-flagmode[aria-pressed="true"]{background:linear-gradient(180deg,#ffe9a8,#f5c542);box-shadow:inset 0 0 0 2px #b8860b}
-/* ===== 手機版 ===== */
-@media (max-width:640px){
+/* ===== 手機版：偵測到觸控裝置＋窄螢幕才觸發，電腦縮小視窗不會 ===== */
+@media (max-width:640px) and (pointer:coarse){
+    #mine-flagmode{display:inline-block}
     .desktop{flex-direction:row;flex-wrap:wrap;align-content:flex-start;padding:10px 6px;height:calc(100dvh - 48px);box-sizing:border-box}
     .icon{width:76px;margin:4px 2px;padding:6px 2px}
     .icon img{width:42px}
@@ -860,7 +862,7 @@ document.querySelectorAll('.appwin').forEach(function(w){
     });
     var pos1=0,pos2=0,pos3=0,pos4=0;
     w.querySelector('.title-bar').addEventListener('pointerdown',function(e){
-        if(e.target.closest('.controls')||w.classList.contains('maximized')||window.innerWidth<=640)return;
+        if(e.target.closest('.controls')||w.classList.contains('maximized')||(window.innerWidth<=640&&matchMedia('(pointer:coarse)').matches))return;
         e.preventDefault();
         var r=w.getBoundingClientRect();
         w.style.transform='none';w.style.left=r.left+'px';w.style.top=r.top+'px';
@@ -900,8 +902,8 @@ document.querySelectorAll('.icon').forEach(function(icon){
     icon.addEventListener('dblclick',act);
     icon.addEventListener('click',function(){
         if(icon.getAttribute('data-link')){act();return;}
-        /* 手機單點就開，不用雙擊 */
-        if(matchMedia('(pointer:coarse)').matches||window.innerWidth<=640)act();
+        /* 偵測到手機（觸控＋窄螢幕）才單點開啟，電腦維持雙擊 */
+        if(matchMedia('(pointer:coarse)').matches&&window.innerWidth<=640)act();
     });
 });
 
@@ -1071,7 +1073,7 @@ document.getElementById('bsod').addEventListener('click',function(){
     });
     var pressTimer=null;
     board.addEventListener('pointerdown',function(e){
-        var b=e.target.closest('button');if(!b)return;
+        var b=e.target.closest('button');if(!b||e.pointerType!=='touch')return;
         pressTimer=setTimeout(function(){suppressClick=true;toggleFlag(+b.dataset.i);},450);
     });
     ['pointerup','pointerleave','pointercancel'].forEach(function(ev){
